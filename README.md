@@ -10,7 +10,6 @@
 | --- | --- |
 | [guidelines/story.md](guidelines/story.md) | ストーリー構成：全体の骨格、本論の組み立て、タイトル、見出しと言葉、締め方 |
 | [guidelines/design.md](guidelines/design.md) | デザイン：色の役割、文字、ページの種類、図解、実物の見せ方 |
-| [guidelines/copy.md](guidelines/copy.md) | コピーを考えるときのコツ：強い言葉、言葉の化学反応、リズム、コピーの目的 |
 | [examples/slides.html](examples/slides.html) | 完成例：標準ページと図解ページ（画像は `examples/standard.png`、`examples/diagram.png`） |
 
 スライドを作るときは、先にストーリー構成を固め、その後でデザインを当てる。
