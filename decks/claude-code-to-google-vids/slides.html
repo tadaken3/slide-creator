@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過去の登壇資料15本から、自分の型でスライドを作らせる</title>
+<style>
+  /* 色は役割で持つ（guidelines/design.md 2章）。差し替えるのはここだけ。 */
+  :root {
+    --base: #ffffff;        /* ベース：明るい地 */
+    --text: #1f2328;        /* 文字 */
+    --accent: #c8501e;      /* アクセント：1色 */
+    --muted: #8b949e;       /* 控えめ：注記、識別表記、現在地ラベル */
+    --rule: #d0d7de;        /* 図の線、枠 */
+    --page: #eef0f3;        /* スライドの外の地 */
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", "IPAPGothic", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 24px; }
+
+  /* スライド本体。16:9。寸法はスライド幅に対する比率（cqw）で決める。 */
+  .slide {
+    container-type: inline-size;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: var(--base);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .inner {
+    position: absolute;
+    inset: 0;
+    padding: 3.4cqw 4.4cqw 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .notes { display: none; }
+
+  /* 現在地ラベル・見出し */
+  .location { font-size: 1.25cqw; color: var(--muted); line-height: 1; margin-bottom: 1.1cqw; }
+  .heading {
+    font-size: 3.1cqw;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    padding-bottom: 1.1cqw;
+    border-bottom: 0.16cqw solid var(--accent);
+  }
+
+  /* 標準ページ */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 4.4cqw; min-height: 0; }
+  .bullets { margin: 0; padding: 0; list-style: none; }
+  .bullets li { font-size: 2.2cqw; line-height: 1.5; padding-left: 2.4cqw; position: relative; }
+  .bullets li + li { margin-top: 2.2cqw; }
+  .bullets li::before {
+    content: ""; position: absolute; left: 0.3cqw; top: 1.25cqw;
+    width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: var(--text);
+  }
+  .bullets.numbered { counter-reset: n; }
+  .bullets.numbered li { counter-increment: n; padding-left: 3.6cqw; }
+  .bullets.numbered li::before {
+    content: counter(n); background: none; color: var(--accent); font-weight: 700;
+    width: auto; height: auto; left: 0.4cqw; top: 0; font-size: 2.2cqw; border-radius: 0;
+  }
+  .bullets .sub { display: block; font-size: 1.5cqw; color: var(--muted); margin-top: 0.3cqw; }
+  .key { color: var(--accent); font-weight: 700; }
+  .note { font-size: 1.25cqw; color: var(--muted); margin-top: 2.6cqw; padding-left: 2.4cqw; line-height: 1.5; }
+
+  /* 図解ページ */
+  .figure { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding-top: 1cqw; }
+  .figure svg { width: 100%; height: 100%; display: block; }
+  .conclusion { font-size: 2.2cqw; font-weight: 700; text-align: center; line-height: 1.4; margin: 0; padding: 0.6cqw 0 5cqw; }
+  svg text { fill: var(--text); font-family: inherit; }
+  svg .box { fill: var(--base); stroke: var(--text); stroke-width: 2.5; }
+  svg .frame { fill: none; stroke: var(--rule); stroke-width: 2.5; stroke-dasharray: 8 8; }
+  svg .line { stroke: var(--text); stroke-width: 2.5; fill: none; }
+  svg .name { font-size: 26px; font-weight: 700; text-anchor: middle; }
+  svg .verb { font-size: 22px; text-anchor: middle; }
+  svg .small { font-size: 18px; text-anchor: middle; fill: var(--muted); }
+  svg .acc { fill: var(--accent); }
+  svg .arrowhead { fill: var(--text); }
+
+  /* 実物ページ */
+  .exhibit { flex: 1; display: flex; gap: 3cqw; align-items: center; justify-content: center; min-height: 0; padding: 1.6cqw 0 4.6cqw; }
+  .exhibit figure { margin: 0; flex: 1; min-width: 0; }
+  .exhibit figcaption { font-size: 1.5cqw; margin-bottom: 0.8cqw; font-weight: 700; }
+  .exhibit img { width: 100%; display: block; border: 0.1cqw solid var(--rule); }
+  table.roles { border-collapse: collapse; width: 100%; font-size: 1.7cqw; line-height: 1.4; }
+  table.roles th, table.roles td { border-bottom: 0.1cqw solid var(--rule); padding: 0.85cqw 1.2cqw; text-align: left; }
+  table.roles thead th { font-size: 1.3cqw; color: var(--muted); font-weight: 400; border-bottom: 0.16cqw solid var(--text); }
+  table.roles tbody th { white-space: nowrap; font-weight: 700; width: 18%; }
+  table.roles td:last-child { white-space: nowrap; }
+  .source { font-size: 1.25cqw; color: var(--muted); margin-top: 1.4cqw; }
+
+  /* 一文ページ */
+  .oneline { justify-content: center; align-items: center; text-align: center; padding-bottom: 3.4cqw; }
+  .oneline p { font-size: 4.4cqw; font-weight: 700; line-height: 1.5; margin: 0; }
+  .oneline .lead { font-size: 1.9cqw; font-weight: 400; color: var(--muted); margin-bottom: 2cqw; }
+
+  /* 表紙 */
+  .cover { justify-content: center; padding-bottom: 3.4cqw; }
+  .cover .t1 { font-size: 3.4cqw; font-weight: 700; line-height: 1.2; margin: 0; }
+  .cover .t1 b { font-size: 11cqw; color: var(--accent); line-height: 1; margin: 0 0.6cqw; }
+  .cover .t2 { font-size: 5cqw; font-weight: 700; line-height: 1.35; margin: 0.6cqw 0 0; }
+  .cover .sub { font-size: 2.2cqw; margin: 2.4cqw 0 0; padding-top: 1.6cqw; border-top: 0.16cqw solid var(--accent); }
+  .cover .who { font-size: 1.6cqw; color: var(--muted); margin: 2.2cqw 0 0; }
+
+  /* 章扉 */
+  .section { background: var(--accent); color: #fff; justify-content: center; padding-bottom: 3.4cqw; }
+  .section .no { font-size: 2.2cqw; margin: 0 0 0.6cqw; }
+  .section .name { font-size: 5.4cqw; font-weight: 700; line-height: 1.3; margin: 0; }
+
+  /* 次の接点・締め */
+  .call p { font-size: 5cqw; }
+  .call .lead { font-size: 2.2cqw; color: var(--text); }
+
+  /* 識別表記とページ番号 */
+  .footer {
+    position: absolute; left: 4.4cqw; right: 4.4cqw; bottom: 1.6cqw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.1cqw; color: var(--muted); line-height: 1;
+  }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    body { padding: 0; background: none; }
+    .wrap { max-width: none; gap: 0; }
+    .slide { border: 0; width: 1280px; height: 720px; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+</svg>
+<div class="wrap">
+
+  <!-- 1 表紙 -->
+  <section class="slide">
+    <div class="inner cover">
+      <p class="t1">過去の登壇資料<b>15本</b>から、</p>
+      <p class="t2">自分の型でスライドを作らせる</p>
+      <p class="sub">Claude Code でスライドを作り、Google Vids で動画にするまで</p>
+      <p class="who">田中 賢太（tadaken3）｜ 2026年11月</p>
+    </div>
+    <aside class="notes">過去の登壇資料15本から、自分の型でスライドを作らせる。Claude Code でスライドを作り、Google Vids で動画にするまでの流れをお話しします。</aside>
+  </section>
+
+  <!-- 2 自己紹介 -->
+  <section class="slide">
+    <div class="inner">
+      <h1 class="heading">自己紹介</h1>
+      <div class="body">
+        <ul class="bullets">
+          <li><span class="key">田中 賢太</span>（tadaken3）</li>
+          <li>会社員、個人開発、育児の<span class="key">3足のわらじ</span></li>
+          <li>Speaker Deck に登壇資料を<span class="key">15本</span>公開している</li>
+        </ul>
+        <div class="note">※ 資料は2017年から2026年まで。所属先が変わるたびに、テンプレートも変わってきた</div>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>2</span></div>
+    <aside class="notes">田中賢太です。会社員、個人開発、育児の3足のわらじで活動しています。これまでの登壇資料を、Speaker Deck に15本公開しています。</aside>
+  </section>
+
+  <!-- 3 問い -->
+  <section class="slide">
+    <div class="inner oneline">
+      <p>AIに作らせたスライド、<br><span class="key">自分の資料</span>に見えますか？</p>
+    </div>
+    <aside class="notes">最初に質問です。AIに作らせたスライドは、自分の資料に見えますか。</aside>
+  </section>
+
+  <!-- 4 あるある -->
+  <section class="slide">
+    <div class="inner">
+      <h1 class="heading">AIのスライドは、整っているのに自分らしくない</h1>
+      <div class="body">
+        <ul class="bullets">
+          <li>きれいだが、<span class="key">誰が作っても同じ</span>見た目になる</li>
+          <li>好みや話の運び方を、<span class="key">毎回一から説明</span>している</li>
+          <li>使うAIを変えると、<span class="key">作風まで変わる</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>4</span></div>
+    <aside class="notes">AIのスライドは整っています。ただ、誰が作っても同じ見た目になり、好みは毎回一から説明することになります。使うAIを変えると、作風まで変わってしまいます。</aside>
+  </section>
+
+  <!-- 5 今日話すこと -->
+  <section class="slide">
+    <div class="inner">
+      <h1 class="heading">今日話すこと</h1>
+      <div class="body">
+        <ul class="bullets numbered">
+          <li>過去の資料から、<span class="key">自分の型</span>を取り出す</li>
+          <li>型をもとに、<span class="key">Claude Code</span> でスライドを作る</li>
+          <li>できたスライドを、<span class="key">Google Vids</span> で動画にする</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>5</span></div>
+    <aside class="notes">今日は3つ話します。過去の資料から自分の型を取り出すこと。その型をもとに Claude Code でスライドを作ること。できたスライドを Google Vids で動画にすることです。</aside>
+  </section>
+
+  <!-- 6 全体図 -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">全体の流れ</div>
+      <h1 class="heading">型を言葉にしてから、スライドと動画を作らせる</h1>
+      <div class="figure">
+        <svg viewBox="0 0 1168 380" role="img" aria-label="過去の資料を読ませて特徴をまとめ、ガイドラインにし、スライドを作らせ、動画に変換する流れの図">
+          <g>
+            <rect class="box" x="0" y="120" width="176" height="110" rx="8"/>
+            <rect class="box" x="248" y="120" width="176" height="110" rx="8"/>
+            <rect class="box" x="496" y="120" width="176" height="110" rx="8"/>
+            <rect class="box" x="744" y="120" width="176" height="110" rx="8"/>
+            <rect class="box" x="992" y="120" width="176" height="110" rx="8"/>
+          </g>
+          <g class="name">
+            <text x="88" y="184">過去の資料</text>
+            <text x="336" y="184">特徴のまとめ</text>
+            <text x="584" y="184">ガイドライン</text>
+            <text x="832" y="184">スライド</text>
+            <text x="1080" y="184">動画</text>
+          </g>
+          <g class="small">
+            <text x="88" y="266">Speaker Deck 15本</text>
+            <text x="336" y="266">4つのAI</text>
+            <text x="584" y="266">GitHub</text>
+            <text x="832" y="266">Claude Code</text>
+            <text x="1080" y="266">Google Vids</text>
+          </g>
+          <g class="line" marker-end="url(#arrow)">
+            <line x1="184" y1="175" x2="240" y2="175"/>
+            <line x1="432" y1="175" x2="488" y2="175"/>
+            <line x1="680" y1="175" x2="736" y2="175"/>
+            <line x1="928" y1="175" x2="984" y2="175"/>
+          </g>
+          <g class="verb">
+            <text x="212" y="96">① 読ませる</text>
+            <text x="460" y="96">② 整理する</text>
+            <text x="708" y="96">③ 作らせる</text>
+            <text x="956" y="96">④ 変換する</text>
+          </g>
+        </svg>
+      </div>
+      <p class="conclusion">先に<span class="key">型</span>を言葉にしておけば、作る工程はAIに任せられる。</p>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>6</span></div>
+    <aside class="notes">全体の流れです。過去の資料をAIに読ませて特徴をまとめ、ガイドラインに整理します。そこからスライドを作らせ、最後に動画へ変換します。先に型を言葉にしておけば、作る工程はAIに任せられます。</aside>
+  </section>
+
+  <!-- 7 章扉 -->
+  <section class="slide">
+    <div class="inner section">
+      <p class="no">1</p>
+      <p class="name">自分の型を取り出す</p>
+    </div>
+    <aside class="notes">1つ目。自分の型を取り出します。</aside>
+  </section>
+
+  <!-- 8 4つのAI -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">1 ｜ 自分の型を取り出す</div>
+      <h1 class="heading">同じ資料を4つのAIに渡し、特徴をまとめさせる</h1>
+      <div class="figure">
+        <svg viewBox="0 0 1168 380" role="img" aria-label="過去の資料15本をClaude、ChatGPT、Gemini、Museの4つに渡し、それぞれにMarkdownで特徴をまとめさせる図">
+          <rect class="box" x="20" y="125" width="250" height="110" rx="8"/>
+          <text class="name" x="145" y="172">過去の資料</text>
+          <text class="verb" x="145" y="206">Speaker Deck 15本</text>
+
+          <g>
+            <rect class="box" x="469" y="8" width="230" height="70" rx="8"/>
+            <rect class="box" x="469" y="98" width="230" height="70" rx="8"/>
+            <rect class="box" x="469" y="188" width="230" height="70" rx="8"/>
+            <rect class="box" x="469" y="278" width="230" height="70" rx="8"/>
+          </g>
+          <g class="name">
+            <text x="584" y="52">Claude</text>
+            <text x="584" y="142">ChatGPT</text>
+            <text x="584" y="232">Gemini</text>
+            <text x="584" y="322">Muse</text>
+          </g>
+
+          <rect class="box" x="898" y="125" width="250" height="110" rx="8"/>
+          <text class="name" x="1023" y="172">特徴のまとめ</text>
+          <text class="verb" x="1023" y="206">Markdown</text>
+
+          <g class="line" marker-end="url(#arrow)">
+            <line x1="278" y1="160" x2="461" y2="47"/>
+            <line x1="278" y1="173" x2="461" y2="134"/>
+            <line x1="278" y1="187" x2="461" y2="222"/>
+            <line x1="278" y1="200" x2="461" y2="310"/>
+            <line x1="707" y1="47" x2="890" y2="160"/>
+            <line x1="707" y1="134" x2="890" y2="173"/>
+            <line x1="707" y1="222" x2="890" y2="187"/>
+            <line x1="707" y1="310" x2="890" y2="200"/>
+          </g>
+          <g class="verb">
+            <text x="330" y="60">① 渡す</text>
+            <text x="838" y="60">② まとめさせる</text>
+          </g>
+        </svg>
+      </div>
+      <p class="conclusion">まとめは<span class="key">原文のまま</span>残し、あとで根拠として引けるようにする。</p>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>8</span></div>
+    <aside class="notes">Speaker Deck にある過去の資料を、Claude、ChatGPT、Gemini、Muse の4つに渡し、スライドの特徴を Markdown にまとめさせました。まとめは原文のまま残し、あとで根拠として引けるようにしています。</aside>
+  </section>
+
+  <!-- 9 指示は2つ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">1 ｜ 自分の型を取り出す</div>
+      <h1 class="heading">抽出のときに出した指示は2つ</h1>
+      <div class="body">
+        <ul class="bullets numbered">
+          <li>デザインそのものではなく、<span class="key">抽象化したエッセンス</span>をまとめる
+            <span class="sub">当時の所属先によって、配色もロゴも背景も違うため</span></li>
+          <li><span class="key">ストーリーとデザインを分けて</span>考える
+            <span class="sub">話の組み立てと見た目を、別々の Markdown にするため</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>9</span></div>
+    <aside class="notes">抽出のときに出した指示は2つです。1つ目は、デザインそのものではなく、抽象化したエッセンスをまとめること。当時の所属先によってデザインが違うからです。2つ目は、ストーリーとデザインを分けて考えることです。</aside>
+  </section>
+
+  <!-- 10 実物：色は役割 -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">1 ｜ 自分の型を取り出す</div>
+      <h1 class="heading">抽象化すると、色は「何色か」ではなく「役割」になった</h1>
+      <div class="body">
+        <table class="roles">
+          <thead><tr><th>役割</th><th>使いどころ</th><th>決め方</th></tr></thead>
+          <tbody>
+            <tr><th>ベース</th><td>背景</td><td>明るい地か暗い地のどちらか一方</td></tr>
+            <tr><th class="key">アクセント</th><td>キーワードの強調、章扉の地</td><td>場のテンプレートやブランドの主色を1色</td></tr>
+            <tr><th>注目枠</th><td>画面やグラフの「ここを見る」印</td><td>図の中で埋もれない色。枠線だけに使う</td></tr>
+            <tr><th>控えめ</th><td>注記、出典、今は話さない項目</td><td>文字色を薄くしたもの</td></tr>
+          </tbody>
+        </table>
+        <div class="source">出典：できあがった guidelines/design.md「色は役割で決める」から4行を抜粋</div>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>10</span></div>
+    <aside class="notes">抽象化を指示した結果です。色は、何色を使うかではなく、役割で定義されました。背景、アクセント、注目枠、控えめ。これなら、テンプレートが変わっても同じ決まりで作れます。</aside>
+  </section>
+
+  <!-- 11 章扉 -->
+  <section class="slide">
+    <div class="inner section">
+      <p class="no">2</p>
+      <p class="name">Claude Code でスライドを作る</p>
+    </div>
+    <aside class="notes">2つ目。Claude Code でスライドを作ります。</aside>
+  </section>
+
+  <!-- 12 リポジトリ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">2 ｜ Claude Code でスライドを作る</div>
+      <h1 class="heading">まとめをリポジトリに集め、Claude にガイドラインを作らせる</h1>
+      <div class="figure">
+        <svg viewBox="0 0 1168 380" role="img" aria-label="リポジトリの中で、AIごとのまとめからストーリーとデザインのガイドラインを作り、さらに完成例を作る図">
+          <rect class="frame" x="10" y="14" width="1148" height="352" rx="12"/>
+          <text class="small" x="34" y="48" style="text-anchor:start">GitHub リポジトリ：slide-creator</text>
+
+          <rect class="box" x="60" y="130" width="260" height="130" rx="8"/>
+          <text class="name" x="190" y="186">AIごとのまとめ</text>
+          <text class="verb" x="190" y="222">sources/</text>
+
+          <rect class="box" x="454" y="130" width="260" height="130" rx="8"/>
+          <text class="name" x="584" y="176">ガイドライン</text>
+          <text class="verb" x="584" y="210">story.md</text>
+          <text class="verb" x="584" y="240">design.md</text>
+
+          <rect class="box" x="848" y="130" width="260" height="130" rx="8"/>
+          <text class="name" x="978" y="186">完成例</text>
+          <text class="verb" x="978" y="222">examples/</text>
+
+          <g class="line" marker-end="url(#arrow)">
+            <line x1="328" y1="195" x2="446" y2="195"/>
+            <line x1="722" y1="195" x2="840" y2="195"/>
+          </g>
+          <g class="verb">
+            <text x="387" y="106">① 決まりにする</text>
+            <text x="781" y="106">② 見本にする</text>
+          </g>
+          <text class="small" x="584" y="322">ストーリーの骨子を作るときも、スライドを組むときも、Claude はここを読む</text>
+        </svg>
+      </div>
+      <p class="conclusion">ストーリーとデザインは、<span class="key">別々のファイル</span>で持つ。</p>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>12</span></div>
+    <aside class="notes">4つのAIのまとめを、スライド作成用のリポジトリに集めました。それをもとに、ストーリー構成とデザインのガイドラインを Claude に作らせています。2つは別々のファイルで持ちます。</aside>
+  </section>
+
+  <!-- 13 GitHubに置く理由 -->
+  <section class="slide">
+    <div class="inner oneline">
+      <p class="lead">GitHub に置いた理由</p>
+      <p><span class="key">いろんなAI</span>に、<br>資料を作らせたかったから</p>
+    </div>
+    <aside class="notes">ガイドラインを GitHub に置いた理由は、いろんなAIに資料を作らせたかったからです。置き場所が1つなら、どのAIにも同じ型を渡せます。</aside>
+  </section>
+
+  <!-- 14 実物：完成例 -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">2 ｜ Claude Code でスライドを作る</div>
+      <h1 class="heading">言葉の決まりだけでなく、見本も Claude に作らせる</h1>
+      <div class="exhibit">
+        <figure>
+          <figcaption>標準ページ：見出しと短い箇条書き</figcaption>
+          <img src="../../examples/standard.png" alt="標準ページの完成例。左上に見出し、その下に箇条書き3行">
+        </figure>
+        <figure>
+          <figcaption>図解ページ：図と、下に結論の一文</figcaption>
+          <img src="../../examples/diagram.png" alt="図解ページの完成例。箱と矢印の図の下に結論の一文">
+        </figure>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>14</span></div>
+    <aside class="notes">言葉の決まりだけでは、文字の大きさや余白が伝わりません。そこで、標準ページと図解ページの見本も Claude に作らせました。</aside>
+  </section>
+
+  <!-- 15 最後の指示 -->
+  <section class="slide">
+    <div class="inner oneline">
+      <p class="lead">最後に、Claude へこう頼む</p>
+      <p>「生成されたスライドを見て、<br><span class="key">読み手がどんな印象を受けるか</span><br>想像して確認して」</p>
+    </div>
+    <aside class="notes">最後に、Claude へこう頼みます。生成されたスライドを見て、読み手がどんな印象を受けるか想像して確認して。</aside>
+  </section>
+
+  <!-- 16 ループ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">2 ｜ Claude Code でスライドを作る</div>
+      <h1 class="heading">読み手の目で見直させ、直すところがなくなるまで回す</h1>
+      <div class="figure">
+        <svg viewBox="0 0 1168 380" role="img" aria-label="ガイドラインからスライドを作り、スライドを見て読み手の印象を想像し、直してまた見るという循環の図">
+          <rect class="box" x="40" y="96" width="240" height="110" rx="8"/>
+          <rect class="box" x="464" y="96" width="240" height="110" rx="8"/>
+          <rect class="box" x="888" y="96" width="240" height="110" rx="8"/>
+          <g class="name">
+            <text x="160" y="160">ガイドライン</text>
+            <text x="584" y="160">スライド</text>
+            <text x="1008" y="160">読み手の印象</text>
+          </g>
+          <g class="line" marker-end="url(#arrow)">
+            <line x1="288" y1="151" x2="456" y2="151"/>
+            <line x1="712" y1="151" x2="880" y2="151"/>
+            <path d="M1008,214 V300 H584 V214"/>
+          </g>
+          <g class="verb">
+            <text x="372" y="76">① 作る</text>
+            <text x="796" y="76">② 見て想像する</text>
+            <text x="796" y="338">③ 直す</text>
+          </g>
+        </svg>
+      </div>
+      <p class="conclusion">確認の基準を、決まりの一覧ではなく<span class="key">読み手</span>に置く。</p>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>16</span></div>
+    <aside class="notes">ガイドラインからスライドを作り、できたものを見て、読み手の印象を想像させます。気になる点を直し、また見る。これを、直すところがなくなるまで回します。確認の基準は、決まりの一覧ではなく読み手に置きます。</aside>
+  </section>
+
+  <!-- 17 章扉 -->
+  <section class="slide">
+    <div class="inner section">
+      <p class="no">3</p>
+      <p class="name">Google Vids で動画にする</p>
+    </div>
+    <aside class="notes">3つ目。Google Vids で動画にします。</aside>
+  </section>
+
+  <!-- 18 Vidsの流れ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">3 ｜ Google Vids で動画にする</div>
+      <h1 class="heading">Google スライドで開き、「動画に変換」を選ぶ</h1>
+      <div class="figure">
+        <svg viewBox="0 0 1168 380" role="img" aria-label="作ったスライドをGoogleスライドで開き、Google Vidsで動画に変換し、MP4として書き出す流れの図">
+          <g>
+            <rect class="box" x="0" y="120" width="220" height="110" rx="8"/>
+            <rect class="box" x="316" y="120" width="220" height="110" rx="8"/>
+            <rect class="box" x="632" y="120" width="220" height="110" rx="8"/>
+            <rect class="box" x="948" y="120" width="220" height="110" rx="8"/>
+          </g>
+          <g class="name">
+            <text x="110" y="184">作ったスライド</text>
+            <text x="426" y="184">Google スライド</text>
+            <text x="742" y="184">Google Vids</text>
+            <text x="1058" y="184">動画</text>
+          </g>
+          <g class="small">
+            <text x="110" y="266">PowerPoint 形式</text>
+            <text x="426" y="266">ファイル ＞ 動画に変換</text>
+            <text x="742" y="266">原稿・音声・BGM を付ける</text>
+            <text x="1058" y="266">MP4</text>
+          </g>
+          <g class="line" marker-end="url(#arrow)">
+            <line x1="228" y1="175" x2="308" y2="175"/>
+            <line x1="544" y1="175" x2="624" y2="175"/>
+            <line x1="860" y1="175" x2="940" y2="175"/>
+          </g>
+          <g class="verb">
+            <text x="268" y="96">① 開く</text>
+            <text x="584" y="96">② 変換する</text>
+            <text x="900" y="96">③ 書き出す</text>
+          </g>
+          <text class="small" x="584" y="340">日本語での変換は2026年7月から対応。AI機能を使う場合は1本45枚まで（出典：Google Workspace Updates、Google ヘルプ）</text>
+        </svg>
+      </div>
+      <p class="conclusion">動画編集ソフトを開かずに、<span class="key">スライドから動画</span>まで進める。</p>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>18</span></div>
+    <aside class="notes">作ったスライドを PowerPoint 形式で書き出し、Google スライドで開きます。ファイルメニューから、動画に変換を選ぶと、Google Vids が原稿と音声とBGMを付けます。最後に MP4 として書き出します。</aside>
+  </section>
+
+  <!-- 19 Vidsが付けるもの -->
+  <section class="slide">
+    <div class="inner">
+      <div class="location">3 ｜ Google Vids で動画にする</div>
+      <h1 class="heading">原稿とナレーションは Gemini が付け、人は原稿を直す</h1>
+      <div class="body">
+        <ul class="bullets">
+          <li>スライドごとに<span class="key">原稿</span>を作り、<span class="key">AI音声</span>で読み上げる</li>
+          <li>原稿は、取り込む前に<span class="key">1枚ずつ直せる</span></li>
+          <li><span class="key">スピーカーノート</span>を、そのまま原稿に使うこともできる</li>
+        </ul>
+        <div class="note">※ 場面の長さは、ナレーションの長さに自動で合う。BGMとアニメーションも付けられる<br>出典：Google Workspace Updates（2026年4月、7月）</div>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>19</span></div>
+    <aside class="notes">Google Vids では、Gemini がスライドごとに原稿を作り、AI音声で読み上げます。原稿は取り込む前に1枚ずつ直せます。スピーカーノートを、そのまま原稿に使うこともできます。</aside>
+  </section>
+
+  <!-- 20 まとめ -->
+  <section class="slide">
+    <div class="inner">
+      <h1 class="heading">まとめ</h1>
+      <div class="body">
+        <ul class="bullets">
+          <li>過去の資料から、色や形ではなく<span class="key">型</span>を言葉にしよう</li>
+          <li>型は GitHub に置き、<span class="key">どのAIにも同じもの</span>を渡そう</li>
+          <li>仕上げは、<span class="key">読み手の印象</span>を想像させて回そう</li>
+          <li>できたスライドは、Google Vids で<span class="key">動画にして届けよう</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>20</span></div>
+    <aside class="notes">まとめです。過去の資料から、色や形ではなく型を言葉にしましょう。型は GitHub に置き、どのAIにも同じものを渡します。仕上げは、読み手の印象を想像させて回します。できたスライドは、Google Vids で動画にして届けましょう。</aside>
+  </section>
+
+  <!-- 21 次の接点 -->
+  <section class="slide">
+    <div class="inner oneline call">
+      <p class="lead">まず試せること</p>
+      <p>過去の資料を<span class="key">3本</span>、<br>AIに読ませてみよう</p>
+      <p class="lead" style="margin:2.4cqw 0 0">頼み方は「デザインそのものではなく、抽象化したエッセンスをまとめて」</p>
+    </div>
+    <aside class="notes">まず試せることを1つ。過去の資料を3本、AIに読ませてみてください。頼み方は、デザインそのものではなく、抽象化したエッセンスをまとめて、です。</aside>
+  </section>
+
+  <!-- 22 締めの一言 -->
+  <section class="slide">
+    <div class="inner oneline">
+      <p>あなたの資料の<span class="key">型</span>は、<br>何ですか？</p>
+    </div>
+    <aside class="notes">あなたの資料の型は、何ですか。ご視聴ありがとうございました。</aside>
+  </section>
+
+  <!-- 23 Appendix -->
+  <section class="slide">
+    <div class="inner">
+      <h1 class="heading">Appendix：Google Vids でスライドを動画にする条件</h1>
+      <div class="body">
+        <table class="roles">
+          <thead><tr><th>項目</th><th>内容</th><th>出典</th></tr></thead>
+          <tbody>
+            <tr><th>入口</th><td>Google スライドの「ファイル ＞ 動画に変換」、または Google Vids の「スライドを変換」</td><td>Google ヘルプ</td></tr>
+            <tr><th>枚数</th><td>AI機能を使う場合は45枚まで、使わない場合は100枚まで</td><td>Google ヘルプ</td></tr>
+            <tr><th>日本語</th><td>2026年7月8日に対応</td><td>Workspace Updates</td></tr>
+            <tr><th>原稿の編集</th><td>取り込む前に、スライドごとの原稿を確認して直せる（2026年4月）</td><td>Workspace Updates</td></tr>
+            <tr><th>利用条件</th><td>対象の Google Workspace か Google AI のプランが必要</td><td>Google ヘルプ</td></tr>
+          </tbody>
+        </table>
+        <div class="source">Google ヘルプ：support.google.com/docs/answer/15577408 ｜ 過去の資料：speakerdeck.com/tadaken3、speakerdeck.com/kent_code3</div>
+      </div>
+    </div>
+    <div class="footer"><span>田中 賢太 ｜ tadaken3</span><span>23</span></div>
+    <aside class="notes">補足です。Google Vids でスライドを動画にする条件をまとめました。</aside>
+  </section>
+
+</div>
+</body>
+</html>
