@@ -16,6 +16,7 @@
 ## もとにした資料
 
 - `sources/`：最初に書いたガイドと、各AIがまとめたスライドの特徴（原文のまま保存）
+- [sources/README.md](sources/README.md)：各決まりがどの資料で確認できたかの一覧
 - 過去の登壇資料：[speakerdeck.com/tadaken3](https://speakerdeck.com/tadaken3)（12本）、[speakerdeck.com/kent_code3](https://speakerdeck.com/kent_code3)（3本）
 
 デザインガイドは、所属先や場ごとに異なる配色・ロゴ・背景を除き、資料をまたいで共通していた決まりだけを残している。
