@@ -8,8 +8,10 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [guidelines/story.md](guidelines/story.md) | ストーリー構成：全体の骨格、本論の組み立て、タイトル、見出しと言葉、締め方 |
+| [guidelines/story.md](guidelines/story.md) | ストーリー構成：全体の骨格、本論の組み立て、タイトル、見出しと言葉、締め方、聞き手の印象の確認 |
 | [guidelines/design.md](guidelines/design.md) | デザイン：色の役割、文字、ページの種類、図解、実物の見せ方 |
+| [CLAUDE.md](CLAUDE.md) | Claude がスライドを作るときの手順と決まり |
+| [profiles/ken-t.md](profiles/ken-t.md) | 自己紹介：Ken.T（副業用）の文面、リンク、QRコード |
 | [examples/slides.html](examples/slides.html) | 完成例：標準ページと図解ページ（画像は `examples/standard.png`、`examples/diagram.png`） |
 
 スライドを作るときは、先にストーリー構成を固め、その後でデザインを当てる。
