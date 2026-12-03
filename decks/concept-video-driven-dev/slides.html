@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>コンセプト動画駆動開発</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+/* 単体で開くための土台。スライドの形式が持っている部品（矢印の形など）をここで補う */
+body{margin:0;background:#2A2F3A}h1,h2,h3,p{margin:0}
+section{width:1920px;height:1080px;position:relative;box-sizing:border-box;overflow:hidden;margin:0 0 24px}
+x-shape{display:block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 60%,100% 60%,50% 100%,0 60%,30% 60%)}
+/* ここから下がスライドのスタイル */
+/* 色は役割で持つ：ベース #0B1020／文字 #F2F5F3／アクセント #34D399／控えめ #9AA3AF */
+body { font-family: 'Noto Sans JP', Arial, sans-serif; color: #F2F5F3; }
+section { background: #0B1020; color: #F2F5F3; padding: 96px 128px 160px; display: flex; flex-direction: column; counter-increment: page; font-family: 'Noto Sans JP', Arial, sans-serif; }
+section::after { content: counter(page); position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: #9AA3AF; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 900px; font-size: 24px; color: #9AA3AF; }
+.heading { font-size: 60px; font-weight: 700; line-height: 1.3; padding-bottom: 20px; border-bottom: 4px solid #34D399; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.key { color: #34D399; font-weight: 700; }
+.sub { color: #C3CAD3; }
+.note { font-size: 30px; line-height: 1.5; color: #C3CAD3; }
+.bullets { font-size: 40px; line-height: 1.5; margin: 0; padding-left: 48px; }
+.bullets li { margin-top: 22px; margin-bottom: 22px; }
+.summary { font-size: 44px; }
+.summary li { margin-top: 30px; margin-bottom: 30px; }
+.bullets-lg { font-size: 56px; }
+.bullets-lg li { margin-top: 34px; margin-bottom: 34px; }
+.conclusion { font-size: 40px; font-weight: 700; line-height: 1.4; text-align: center; }
+
+/* 一文のページ */
+.statement { justify-content: center; align-items: center; text-align: center; padding: 128px; }
+.accent { background: #34D399; color: #0B1020; }
+.accent::after { color: #0B1020; }
+.top-label { position: absolute; left: 128px; top: 96px; width: 1664px; font-size: 44px; font-weight: 700; text-align: center; color: #9AA3AF; }
+.lead { font-size: 60px; font-weight: 700; line-height: 1.4; }
+.giant { font-size: 176px; font-weight: 700; line-height: 1.3; }
+.big { font-size: 104px; font-weight: 700; line-height: 1.4; }
+
+/* 表紙 */
+.cover { justify-content: center; padding: 128px; background: #0B1020; color: #F2F5F3; }
+.cover::after { color: #9AA3AF; }
+.cover-lead { font-size: 44px; font-weight: 700; line-height: 1.4; }
+.title-row { display: flex; align-items: baseline; gap: 16px; margin-top: 16px; }
+.cover-key { font-size: 240px; font-weight: 700; line-height: 1.2; color: #34D399; }
+.cover-rest { font-size: 104px; font-weight: 700; line-height: 1.2; }
+.sign { font-size: 40px; font-weight: 700; margin-top: 96px; }
+
+/* 2カラム */
+.cols { display: flex; align-items: center; gap: 80px; }
+.col-main { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.col-side { width: 560px; display: flex; flex-direction: column; gap: 24px; }
+.name { font-size: 104px; font-weight: 700; line-height: 1.2; }
+.motto { font-size: 44px; font-weight: 700; line-height: 1.4; color: #34D399; }
+.text { font-size: 36px; line-height: 1.6; }
+.app { font-size: 40px; font-weight: 700; line-height: 1.4; padding: 28px 36px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+
+/* 引用 */
+.quote { background: #151B2E; border-left: 8px solid #34D399; padding: 36px 44px; display: flex; flex-direction: column; gap: 16px; }
+.quote-text { font-size: 34px; line-height: 1.7; }
+
+/* 図解：横の流れ */
+.flow { display: flex; align-items: flex-start; gap: 16px; }
+.step { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.box { font-size: 38px; font-weight: 700; line-height: 1.4; text-align: center; padding: 32px 8px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+.q { font-size: 30px; line-height: 1.5; }
+.arrow-r { width: 56px; height: 28px; margin-top: 48px; background: #F2F5F3; }
+
+/* 図解：学びの循環 */
+.loop { position: relative; width: 1664px; height: 480px; }
+.loop-svg { position: absolute; left: 0; top: 0; width: 1664px; height: 480px; }
+.loop-me { position: absolute; left: 90px; top: 338px; width: 200px; font-size: 36px; font-weight: 700; line-height: 1.4; text-align: center; }
+.loop-box { position: absolute; top: 230px; width: 280px; height: 120px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+.loop-label { position: absolute; font-size: 32px; font-weight: 700; line-height: 1.4; text-align: center; }
+
+/* ARRRA */
+.arrra { display: flex; flex-direction: column; gap: 22px; }
+.row { display: flex; align-items: center; gap: 32px; }
+.en { width: 400px; font-size: 50px; font-weight: 700; line-height: 1.4; }
+.ja { font-size: 50px; line-height: 1.4; }
+.dim .en { color: #5B6472; }
+.dim .ja { color: #5B6472; }
+.on .en { color: #34D399; }
+.on .ja { font-weight: 700; }
+.tag { font-size: 28px; font-weight: 700; line-height: 1.4; color: #0B1020; background: #34D399; padding: 6px 20px; border-radius: 24px; }
+
+/* 実物 */
+.shots { display: flex; gap: 32px; }
+.shot { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.cap { font-size: 34px; font-weight: 700; line-height: 1.4; }
+.shot-img { width: 816px; height: 460px; box-sizing: border-box; object-fit: contain; border-radius: 10px; background: #000000; border: 2px solid #5B6472; }
+
+/* QR */
+.qr-card { align-items: flex-start; gap: 16px; }
+.qr { width: 320px; height: 320px; object-fit: contain; }
+.qr-s { width: 190px; height: 190px; object-fit: contain; }
+.qr-title { font-size: 36px; font-weight: 700; line-height: 1.4; }
+.qr-text { font-size: 30px; line-height: 1.6; }
+.links { display: flex; flex-direction: column; gap: 32px; }
+.link-card { display: flex; align-items: center; gap: 48px; }
+.link-text { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+/* 図解：会社と個人開発の対比 */
+.vs { display: flex; flex-direction: column; gap: 44px; }
+.vs-row { display: flex; flex-direction: column; gap: 14px; }
+.vs-title { font-size: 34px; font-weight: 700; line-height: 1.4; }
+.vs-steps { display: flex; align-items: center; gap: 10px; }
+.vs-short { display: flex; align-items: center; gap: 18px; }
+.chip { flex: 1; font-size: 30px; line-height: 1.4; text-align: center; padding: 22px 4px; border: 3px solid #5B6472; border-radius: 10px; background: #151B2E; }
+.arrow-s { width: 36px; height: 18px; background: #9AA3AF; }
+.chip-on { font-size: 40px; font-weight: 700; line-height: 1.4; text-align: center; padding: 26px 56px; border-radius: 12px; background: #34D399; color: #0B1020; }
+.arrow-m { width: 56px; height: 28px; background: #F2F5F3; }
+
+/* 告知：開発中のゲーム */
+.promo { display: flex; align-items: center; gap: 80px; }
+.promo-main { width: 976px; height: 549px; box-sizing: border-box; object-fit: contain; border-radius: 10px; background: #000000; border: 2px solid #5B6472; }
+.promo-side { width: 608px; display: flex; flex-direction: column; gap: 24px; }
+.promo-title { width: 608px; height: 203px; object-fit: contain; border-radius: 10px; }
+
+/* アイコン */
+.id-row { display: flex; align-items: center; gap: 36px; }
+.avatar { width: 180px; height: 180px; object-fit: cover; border-radius: 90px; }
+.sign-row { display: flex; align-items: center; gap: 28px; margin-top: 80px; }
+.avatar-s { width: 104px; height: 104px; object-fit: cover; border-radius: 52px; }
+.sign-text { font-size: 40px; font-weight: 700; line-height: 1.4; }
+
+.follow-row { display: flex; flex-direction: row; align-items: center; gap: 36px; }
+.follow-text { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.app-row { display: flex; flex-direction: row; align-items: center; gap: 28px; padding: 20px 28px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+.app-icon { width: 96px; height: 96px; object-fit: contain; }
+.app-name { font-size: 40px; font-weight: 700; line-height: 1.4; }
+
+
+/* この資料で足した部品 */
+.cover-key-m { font-size: 168px; font-weight: 700; line-height: 1.2; color: #34D399; }
+.chat { display: flex; flex-direction: column; gap: 28px; }
+.chat-who { font-size: 30px; font-weight: 700; line-height: 1.4; color: #C3CAD3; }
+.bubble { font-size: 46px; font-weight: 700; line-height: 1.6; padding: 44px 56px; border-radius: 28px; background: #151B2E; border: 3px solid #F2F5F3; }
+.grid3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 56px; }
+.cell { width: 496px; display: flex; flex-direction: column; gap: 10px; }
+.cell-cap { font-size: 28px; font-weight: 700; line-height: 1.4; }
+.cell-img { width: 496px; height: 279px; box-sizing: border-box; object-fit: contain; background: #000000; border: 2px solid #5B6472; border-radius: 8px; }
+.movie { width: 1138px; height: 640px; box-sizing: border-box; background: #000000; border: 2px solid #5B6472; border-radius: 10px; align-self: center; }
+.report-img { width: 916px; height: 507px; box-sizing: border-box; object-fit: contain; border: 2px solid #5B6472; border-radius: 10px; }
+.report-wrap { position: relative; width: 916px; height: 507px; flex: none; }
+.mark { position: absolute; left: 14px; top: 122px; width: 888px; height: 62px; box-sizing: border-box; border: 5px solid #E5484D; border-radius: 6px; }
+.side-list { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.side-item { font-size: 38px; font-weight: 700; line-height: 1.5; }
+.math { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.math-box { width: 440px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 8px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+.math-label { font-size: 30px; line-height: 1.4; color: #C3CAD3; }
+.math-num { font-size: 84px; font-weight: 700; line-height: 1.2; }
+.spec { display: flex; gap: 24px; }
+.spec-box { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 8px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
+.spec-num { font-size: 60px; font-weight: 700; line-height: 1.3; }
+.split { display: flex; gap: 48px; align-items: stretch; }
+.pane { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 36px 44px; border-radius: 12px; background: #151B2E; border: 3px solid #5B6472; }
+.pane-on { border-color: #34D399; }
+.pane-title { font-size: 36px; font-weight: 700; line-height: 1.4; }
+.pane-text { font-size: 36px; line-height: 1.6; }
+.template { font-size: 44px; font-weight: 700; line-height: 1.7; padding: 40px 56px; border-radius: 28px; background: #151B2E; border: 3px solid #F2F5F3; }
+</style>
+</head>
+<body>
+<!-- 表紙 -->
+<section id="cover" class="accent cover">
+<p class="cover-lead">作る前に、48秒の動画を1本作る</p>
+<div class="title-row"><h1 class="cover-key-m">コンセプト動画</h1><p class="cover-rest">駆動開発</p></div>
+<div class="sign-row"><img class="avatar-s" src="../../profiles/ken-t-icon.png" alt="Ken.Tのアイコン"><p class="sign-text">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p></div>
+</section>
+<!-- 自己紹介 -->
+<section id="profile">
+<h2 class="heading">自己紹介</h2>
+<div class="body"><div class="cols">
+<div class="col-main">
+<div class="id-row"><img class="avatar" src="../../profiles/ken-t-icon.png" alt="Ken.Tのアイコン。ネオン風のおばけ"><p class="name">Ken.T</p></div>
+<p class="motto">「1%良い選択を、毎日に。」</p>
+<p class="text">個人開発でiOSアプリ3本を運営し、売上や購入後アンケートの実データを公開しています。</p>
+<div class="follow-row"><img class="qr-s" src="../../profiles/ken-t-qr-threads.png" alt="ThreadsのKen.TのアカウントへのQRコード"><div class="follow-text"><p class="text">フォローすると、個人開発の「うまくいったこと・いかなかったこと」が両方届きます。</p><p class="note">Threads @ken.t.code</p></div></div>
+</div>
+<div class="col-side">
+<p class="note">運営しているiOSアプリ</p>
+<div class="app-row"><img class="app-icon" src="../../profiles/ken-t-app-your-time.png" alt="Your Timeのアイコン"><p class="app-name">Your Time</p></div>
+<div class="app-row"><img class="app-icon" src="../../profiles/ken-t-app-shun-memo.png" alt="旬で選ぶ買い物メモのアイコン"><p class="app-name">旬で選ぶ買い物メモ</p></div>
+<div class="app-row"><img class="app-icon" src="../../profiles/ken-t-app-zen-timer.png" alt="Zen Timerのアイコン"><p class="app-name">Zen Timer</p></div>
+</div>
+</div></div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+
+<section id="premise">
+<h2 class="heading">いま、サウナの経営シムを作っています</h2>
+<div class="body">
+<div class="cols">
+<img class="promo-main" src="img/scene-title.png" alt="コンセプト動画のタイトル画面。雪の湖畔のサウナ小屋とロゴ">
+<div class="promo-side">
+<p class="text">ドット絵の、サウナ経営シム。<br><span class="key">Pyxel</span>（ドット絵ゲームを作る、Pythonのゲームエンジン）で<br>開発しています。</p>
+<p class="note">※ 画面はコンセプト動画の1コマです。タイトル「SAUNA Inc.」は仮です</p>
+</div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="agenda">
+<h2 class="heading">今日話すこと</h2>
+<div class="body">
+<ol class="bullets bullets-lg">
+<li>なぜ、作る前に<span class="key">動画</span>を作るのか</li>
+<li>Claudeでコンセプト動画を<span class="key">作る</span></li>
+<li>動画をClaude Codeに渡して<span class="key">開発する</span></li>
+</ol>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="question" class="statement ">
+<p class="big">作りたいゲームを、<br>言葉だけで伝えられますか？</p>
+</section>
+<section id="hint">
+<h2 class="heading">ゲーム開発では、先にコンセプト動画やビジュアルを作る</h2>
+<div class="body">
+<div class="flow">
+<div class="step"><p class="box">アイデア</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box" style="border-color:#34D399;color:#34D399">コンセプト動画<br>コンセプトビジュアル</p><p class="q">「こういうゲームになる」を、先に目で見える形にする</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box">開発</p></div>
+</div>
+<p class="conclusion">これをヒントに、<span class="key">個人開発とAI</span>でやってみました</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="overview">
+<h2 class="heading">コンセプト動画駆動開発は、3ステップで進める</h2>
+<div class="body">
+<div class="flow">
+<div class="step"><p class="box">① 動画を作る</p><p class="q">Claudeに、コンセプト動画を頼む</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box">② 動画を渡す</p><p class="q">Claude Codeに動画を渡し、「まずは設計から」と頼む</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box">③ 設計を見て決める</p><p class="q">報告された矛盾と、未決定の点を判断して実装へ</p></div>
+</div>
+<p class="conclusion">仕様書を書く前に、<span class="key">動画を1本</span>作る</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="prompt1">
+<h2 class="heading">① 依頼は4文。「この動画をもとに開発する」と伝える</h2>
+<div class="body">
+<div class="chat">
+<p class="chat-who">Claudeに送ったプロンプト（原文のまま）</p>
+<p class="bubble">サウナをテーマにした経営シュミレーションの<br>コンセプト動画をお願いします。<br>ドット絵で作成してください。<br><span class="key">この動画を下に実際にゲーム開発を行います。<br>開発はPyxelで行う予定です</span></p>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="movie">
+<h2 class="heading">できたのは、48秒・7シーンのコンセプト動画</h2>
+<div class="body">
+<video class="movie" src="sauna_inc_concept.mp4" poster="img/scene-title.png" controls preload="none"></video>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="scenes">
+<h2 class="heading">48秒の中に、ゲームの要素がひと通り入っている</h2>
+<div class="body">
+<div class="grid3">
+<div class="cell"><p class="cell-cap">タイトル：世界観とロゴ</p><img class="cell-img" src="img/scene-title.png" alt="タイトル：世界観とロゴ"></div>
+<div class="cell"><p class="cell-cap">はじまり：最小構成と客の巡回</p><img class="cell-img" src="img/scene-start.png" alt="はじまり：最小構成と客の巡回"></div>
+<div class="cell"><p class="cell-cap">建設：空き区画に施設を増設</p><img class="cell-img" src="img/scene-build.png" alt="建設：空き区画に施設を増設"></div>
+<div class="cell"><p class="cell-cap">ととのいループ：満足度のしくみ</p><img class="cell-img" src="img/scene-loop.png" alt="ととのいループ：満足度のしくみ"></div>
+<div class="cell"><p class="cell-cap">経営メニュー：料金・温度・スタッフ</p><img class="cell-img" src="img/scene-menu.png" alt="経営メニュー：料金・温度・スタッフ"></div>
+<div class="cell"><p class="cell-cap">成長：全8部屋とランキング1位</p><img class="cell-img" src="img/scene-grow.png" alt="成長：全8部屋とランキング1位"></div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="constraints">
+<h2 class="heading">動画は、開発先のPyxelの制約のまま描かれている</h2>
+<div class="body">
+<div class="spec">
+<div class="spec-box"><p class="math-label">解像度</p><p class="spec-num">256×144</p><p class="math-label">動画では5倍に拡大</p></div>
+<div class="spec-box"><p class="math-label">色</p><p class="spec-num">16色</p><p class="math-label">Pyxelの標準パレットのみ</p></div>
+<div class="spec-box"><p class="math-label">フォント</p><p class="spec-num">同梱フォント</p><p class="math-label">Pyxelに付属のもの</p></div>
+<div class="spec-box"><p class="math-label">キャラ</p><p class="spec-num">8×10ドット</p><p class="math-label">歩行は2コマ</p></div>
+</div>
+<p class="conclusion">「Pyxelで作る」と伝えたから、<span class="key">そのまま持ち込める絵</span>になった</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="prompt2">
+<h2 class="heading">② 動画を渡して、「まずは設計から」と頼む</h2>
+<div class="body">
+<div class="chat">
+<p class="chat-who">Claude Codeに送ったプロンプト（原文のまま。コンセプト動画を添付）</p>
+<p class="bubble">このコンセプトムービーをベースに実際のゲームを作成してください。<br><span class="key">まずは設計から</span></p>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="design">
+<h2 class="heading">動画の全コマを読んで、設計書にまとめてくれた</h2>
+<div class="body">
+<div class="cols" style="gap:56px">
+<div class="report-wrap"><img class="report-img" src="img/design-report.png" alt="Claude Codeの報告の画面。設計の骨子として、ゲームの形、画面、客の流れ、設定の駆け引き、目標、技術、開発ステップが並ぶ"><div class="mark"></div></div>
+<div class="side-list">
+<p class="side-item">画面構成は動画の8区画を<span class="key">そのまま採用</span></p>
+<p class="side-item">客の流れと、設定の駆け引きを<span class="key">言葉に</span></p>
+<p class="side-item">開発はM0〜M5の<span class="key">6段階</span>に分割</p>
+<p class="note">※ Claude Codeからの報告（実際の画面）</p>
+</div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="statement" class="statement accent">
+<p class="big">動画が、仕様書になる</p>
+</section>
+<section id="conflict">
+<h2 class="heading">作る前に、数字の矛盾が見つかった</h2>
+<div class="body">
+<div class="math">
+<div class="math-box"><p class="math-label">客1人ごとの入浴料</p><p class="math-num">+¥800</p></div>
+<p class="math-num">→</p>
+<div class="math-box"><p class="math-label">ロウリュサウナの建設費</p><p class="math-num">¥500,000</p></div>
+<p class="math-num">→</p>
+<div class="math-box" style="border-color:#34D399"><p class="math-label">貯まるまで</p><p class="math-num key">約2年</p></div>
+</div>
+<p class="conclusion">動画の数字のままだと進みが遅い、と<span class="key">設計の時点で</span>わかった</p>
+<p class="note" style="text-align:center">※ 数字はコンセプト動画の仮の値。「約2年」はClaude Codeの設計報告による試算</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="undecided">
+<h2 class="heading">動画にない要素は、「提案」として分けて出てくる</h2>
+<div class="body">
+<div class="split">
+<div class="pane"><p class="pane-title">動画にあるもの → 設計にそのまま入る</p><p class="pane-text">8区画の画面<br>サウナ → 水風呂 → 外気浴の流れ<br>温度・ロウリュ・入浴料の設定<br>全国ランキング1位の目標</p></div>
+<div class="pane pane-on"><p class="pane-title key">動画にないもの → 自分が決める</p><p class="pane-text">客のタイプ3種<br>自動イベント（寒波・TV取材・故障）<br>小目標<br>ゲームオーバー条件</p></div>
+</div>
+<p class="conclusion">どこまで決めて、どこが<span class="key">まだ決まっていないか</span>が見える</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="summary">
+<h2 class="heading">まとめ</h2>
+<div class="body">
+<ul class="bullets summary">
+<li>ゲーム開発にならい、作る前に<span class="key">コンセプト動画</span>を作る</li>
+<li>動画は、<span class="key">開発先の制約</span>を伝えて描いてもらう</li>
+<li>動画を渡して<span class="key">「まずは設計から」</span>と頼む</li>
+<li>矛盾と未決定の点を、<span class="key">作る前に</span>判断する</li>
+</ul>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="next">
+<h2 class="heading">次に作るものは、この一言から始めてみてください</h2>
+<div class="body">
+<p class="template"><span class="key">〔テーマ〕</span>のコンセプト動画をお願いします。<br>この動画をもとに、実際に開発を行います。<br>開発は<span class="key">〔使う技術〕</span>で行う予定です。</p>
+<p class="conclusion">できた動画を、開発するAIに渡して<span class="key">「まずは設計から」</span></p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="closing" class="statement ">
+<p class="big">あなたが次に作るものは、<br>48秒でどう見えますか？</p>
+</section>
+<!-- Appendix（QRコードのカード） -->
+<section id="appendix">
+<h2 class="heading">Appendix：関連リンク</h2>
+<div class="body">
+<div class="links">
+<div class="link-card"><img class="qr-s" src="../../profiles/ken-t-qr-threads.png" alt="Threads @ken.t.code のQRコード"><div class="link-text"><p class="qr-title">Threads @ken.t.code</p><p class="qr-text">売上と購入後アンケートの実データを公開中。フォローすると、個人開発の「うまくいったこと・いかなかったこと」が両方届きます。</p></div></div>
+<div class="link-card"><img class="qr-s" src="../../profiles/ken-t-qr-note.png" alt="Ken.Tのnoteプロフィールへ移動するQRコード"><div class="link-text"><p class="qr-title">note：Ken.T</p><p class="qr-text">「仕事の傍ら4歳児のパパでも、アプリをリリースできた理由」など、開発の経緯を記事で読めます。</p></div></div>
+<div class="link-card"><img class="qr-s" src="../../profiles/ken-t-qr-profile.png" alt="プロフィールとアプリ一覧のQRコード"><div class="link-text"><p class="qr-title">プロフィールとアプリ一覧</p><p class="qr-text">運営しているiOSアプリ3本（Your Time ／ 旬で選ぶ買い物メモ ／ Zen Timer）を見られます。</p></div></div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+
+
+</body>
+</html>
