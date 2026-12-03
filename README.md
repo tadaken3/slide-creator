@@ -11,14 +11,16 @@
 | [guidelines/story.md](guidelines/story.md) | ストーリー構成：全体の骨格、本論の組み立て、タイトル、見出しと言葉、締め方、聞き手の印象の確認 |
 | [guidelines/design.md](guidelines/design.md) | デザイン：色の役割、文字、ページの種類、図解、実物の見せ方 |
 | [CLAUDE.md](CLAUDE.md) | Claude がスライドを作るときの手順と決まり |
-| [profiles/ken-t.md](profiles/ken-t.md) | 自己紹介：Ken.T（副業用）の文面、リンク、QRコード |
+| [profiles/ken-t.md](profiles/ken-t.md) | Ken.T（副業用）：自己紹介の文面、アイコン、配色、語り口、告知、リンクとQRコード |
 | [examples/slides.html](examples/slides.html) | 完成例：標準ページと図解ページ（画像は `examples/standard.png`、`examples/diagram.png`） |
+| [examples/ken-t-dark.png](examples/ken-t-dark.png) | 完成例：Ken.T 名義の暗い地の資料（9枚の抜粋） |
 
 スライドを作るときは、先にストーリー構成を固め、その後でデザインを当てる。
 
 ## もとにした資料
 
 - `sources/`：最初に書いたガイドと、各AIがまとめたスライドの特徴（原文のまま保存）
+- [sources/05-kojin-ban-henkan-no-kiroku.md](sources/05-kojin-ban-henkan-no-kiroku.md)：会社用の資料を個人用に作り替えたときの改善点の記録
 - [sources/README.md](sources/README.md)：各決まりがどの資料で確認できたかの一覧
 - 過去の登壇資料：[speakerdeck.com/tadaken3](https://speakerdeck.com/tadaken3)（12本）、[speakerdeck.com/kent_code3](https://speakerdeck.com/kent_code3)（3本）
 
