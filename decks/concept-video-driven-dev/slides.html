@@ -149,6 +149,9 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 .px { box-sizing: border-box; object-fit: contain; image-rendering: pixelated; background: #000000; border: 2px solid #5B6472; border-radius: 10px; }
 .close-big { font-size: 136px; font-weight: 700; line-height: 1.25; }
 .close-lead { font-size: 60px; font-weight: 700; line-height: 1.4; }
+.shot-wrap { position: relative; width: 1290px; height: 410px; }
+.shot-real { width: 1290px; height: 410px; box-sizing: border-box; object-fit: contain; border: 2px solid #5B6472; border-radius: 10px; }
+.mark2 { position: absolute; left: 1000px; top: 306px; width: 240px; height: 58px; box-sizing: border-box; border: 5px solid #E5484D; border-radius: 6px; }
 .side-list { flex: 1; display: flex; flex-direction: column; gap: 28px; }
 .side-item { font-size: 38px; font-weight: 700; line-height: 1.5; }
 .math { display: flex; align-items: center; justify-content: center; gap: 28px; }
@@ -205,6 +208,9 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </div>
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="result" class="statement">
+<p class="big">コンセプト動画のおかげで、<br><span class="key">3日</span>でゲームが作れました</p>
 </section>
 <section id="agenda">
 <h2 class="heading">今日話すこと</h2>
@@ -329,10 +335,11 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 <section id="prompt2">
 <h2 class="heading">② 動画を渡して、「まずは設計から」と頼む</h2>
 <div class="body">
-<div class="chat">
-<p class="chat-who">Claude Codeに送ったプロンプト（原文のまま。コンセプト動画を添付）</p>
-<p class="bubble">このコンセプトムービーをベースに実際のゲームを作成してください。<br><span class="key">まずは設計から</span></p>
+<div class="chat" style="align-items:center">
+<p class="chat-who">Claude Codeに送った実際の画面（コンセプト動画を添付）</p>
+<div class="shot-wrap"><img class="shot-real" src="img/prompt2-shot.png" alt="Claude Codeに送った実際の画面。動画の添付と「このコンセプトムービーをベースに実際のゲームを作成してください。まずは設計から」というメッセージ"><div class="mark2"></div></div>
 </div>
+<p class="conclusion">動画を添付して、頼んだのは<span class="key">これだけ</span></p>
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
@@ -367,7 +374,7 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
 <section id="now">
-<h2 class="heading">動画をもとに開発した、いまの画面</h2>
+<h2 class="heading">動画をもとに、3日でゲームが作れた</h2>
 <div class="body">
 <div class="shots" style="align-items:center;justify-content:center">
 <div class="shot" style="flex:none;width:560px"><p class="cap sub">コンセプト動画</p><img class="px" style="width:560px;height:315px" src="img/scene-start.png" alt="コンセプト動画の1コマ。上から見た小さなサウナ施設"></div>
