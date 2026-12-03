@@ -74,7 +74,15 @@
 
 ## 使い方
 
-自己紹介ページの完成例は [examples/ken-t-profile.html](../examples/ken-t-profile.html)（画像は [ken-t-profile.png](../examples/ken-t-profile.png)）。新しい資料でも、この配置をそのまま使う。
+完成例は [examples/ken-t-slides.html](../examples/ken-t-slides.html) にまとめてある。新しい資料でも、この配置をそのまま使い、中身だけ差し替える。
+
+| ページ | 画像 | 差し替えるもの |
+| --- | --- | --- |
+| 表紙 | [ken-t-cover.png](../examples/ken-t-cover.png) | 上の一文とタイトル。署名はそのまま |
+| 自己紹介 | [ken-t-profile.png](../examples/ken-t-profile.png) | なし |
+| 循環の図 | [ken-t-loop.png](../examples/ken-t-loop.png) | 箱と矢印の言葉 |
+| 呼びかけ | [ken-t-next.png](../examples/ken-t-next.png) | 呼びかけの一文、QRコード、得られるものの説明 |
+| Appendix | [ken-t-appendix.png](../examples/ken-t-appendix.png) | 説明文を資料の主題に合わせる |
 
 - 自己紹介ページは、左にアイコン・名義・ひとこと・紹介文・フォローの案内、右にアプリ3本を箱で並べる。
 - アプリの箱には、名前の左にアプリのアイコンを置く：[Your Time](ken-t-app-your-time.png)、[旬で選ぶ買い物メモ](ken-t-app-shun-memo.png)、[Zen Timer](ken-t-app-zen-timer.png)。アプリ一覧ページの画像から切り出した256pxのもの（元は約150px）なので、100px程度までの大きさで使う。
