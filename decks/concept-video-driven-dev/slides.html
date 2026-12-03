@@ -152,6 +152,9 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 .shot-wrap { position: relative; width: 1290px; height: 410px; }
 .shot-real { width: 1290px; height: 410px; box-sizing: border-box; object-fit: contain; border: 2px solid #5B6472; border-radius: 10px; }
 .mark2 { position: absolute; left: 1000px; top: 306px; width: 240px; height: 58px; box-sizing: border-box; border: 5px solid #E5484D; border-radius: 6px; }
+.qa { background: #34D399; color: #0B1020; }
+.qa::after { color: #0B1020; }
+.qa .cover-key { color: #0B1020; }
 .side-list { flex: 1; display: flex; flex-direction: column; gap: 28px; }
 .side-item { font-size: 38px; font-weight: 700; line-height: 1.5; }
 .math { display: flex; align-items: center; justify-content: center; gap: 28px; }
@@ -223,8 +226,10 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
-<section id="question" class="statement accent">
-<p class="big">作りたいアプリを、<br>言葉だけで伝えられますか？</p>
+<section id="question" class="cover qa">
+<p class="close-lead">作りたいアプリを、</p>
+<div class="title-row"><p class="cover-key">言葉だけ</p><p class="cover-rest">で</p></div>
+<p class="close-big">伝えられますか？</p>
 </section>
 <section id="hint">
 <h2 class="heading">ゲーム開発では、先にコンセプト動画やビジュアルを作る</h2>
