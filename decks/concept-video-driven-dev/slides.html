@@ -141,11 +141,12 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 .grid3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 56px; }
 .cell { width: 496px; display: flex; flex-direction: column; gap: 10px; }
 .cell-cap { font-size: 28px; font-weight: 700; line-height: 1.4; }
-.cell-img { width: 496px; height: 279px; box-sizing: border-box; object-fit: contain; background: #000000; border: 2px solid #5B6472; border-radius: 8px; }
+.cell-img { width: 496px; height: 262px; box-sizing: border-box; object-fit: contain; background: #000000; border: 2px solid #5B6472; border-radius: 8px; }
 .movie { width: 1138px; height: 640px; box-sizing: border-box; background: #000000; border: 2px solid #5B6472; border-radius: 10px; align-self: center; }
 .report-img { width: 916px; height: 507px; box-sizing: border-box; object-fit: contain; border: 2px solid #5B6472; border-radius: 10px; }
 .report-wrap { position: relative; width: 916px; height: 507px; flex: none; }
 .mark { position: absolute; left: 14px; top: 122px; width: 888px; height: 62px; box-sizing: border-box; border: 5px solid #E5484D; border-radius: 6px; }
+.px { box-sizing: border-box; object-fit: contain; image-rendering: pixelated; background: #000000; border: 2px solid #5B6472; border-radius: 10px; }
 .side-list { flex: 1; display: flex; flex-direction: column; gap: 28px; }
 .side-item { font-size: 38px; font-weight: 700; line-height: 1.5; }
 .math { display: flex; align-items: center; justify-content: center; gap: 28px; }
@@ -191,13 +192,14 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </section>
 
 <section id="premise">
-<h2 class="heading">いま、サウナの経営シムを作っています</h2>
+<h2 class="heading">いま、サウナ経営シム「THE SAUNA」を作っています</h2>
 <div class="body">
 <div class="cols">
-<img class="promo-main" src="img/scene-title.png" alt="コンセプト動画のタイトル画面。雪の湖畔のサウナ小屋とロゴ">
+<img class="promo-main" src="img/game-title.png" alt="THE SAUNAのタイトル画面">
 <div class="promo-side">
-<p class="text">ドット絵の、サウナ経営シム。<br><span class="key">Pyxel</span>（ドット絵ゲームを作る、Pythonのゲームエンジン）で<br>開発しています。</p>
-<p class="note">※ 画面はコンセプト動画の1コマです。タイトル「SAUNA Inc.」は仮です</p>
+<p class="text">ドット絵の、<br>サウナ経営シミュレーション。</p>
+<p class="text">このゲームを、<span class="key">コンセプト動画</span>から作り始めました。</p>
+<p class="note">※ 開発中の画面です</p>
 </div>
 </div>
 </div>
@@ -208,8 +210,8 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 <div class="body">
 <ol class="bullets bullets-lg">
 <li>なぜ、作る前に<span class="key">動画</span>を作るのか</li>
-<li>Claudeでコンセプト動画を<span class="key">作る</span></li>
-<li>動画をClaude Codeに渡して<span class="key">開発する</span></li>
+<li>動画を作って、Claude Codeに<span class="key">渡す</span></li>
+<li>動画をたたき台に、アイデアを<span class="key">膨らませる</span></li>
 </ol>
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
@@ -235,7 +237,7 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 <div class="flow">
 <div class="step"><p class="box">① 動画を作る</p><p class="q">Claudeに、コンセプト動画を頼む</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
 <div class="step"><p class="box">② 動画を渡す</p><p class="q">Claude Codeに動画を渡し、「まずは設計から」と頼む</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
-<div class="step"><p class="box">③ 設計を見て決める</p><p class="q">報告された矛盾と、未決定の点を判断して実装へ</p></div>
+<div class="step"><p class="box">③ 膨らませる</p><p class="q">動画をたたき台に、目的や要素のアイデアを足していく</p></div>
 </div>
 <p class="conclusion">仕様書を書く前に、<span class="key">動画を1本</span>作る</p>
 </div>
@@ -272,19 +274,6 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
-<section id="constraints">
-<h2 class="heading">動画は、開発先のPyxelの制約のまま描かれている</h2>
-<div class="body">
-<div class="spec">
-<div class="spec-box"><p class="math-label">解像度</p><p class="spec-num">256×144</p><p class="math-label">動画では5倍に拡大</p></div>
-<div class="spec-box"><p class="math-label">色</p><p class="spec-num">16色</p><p class="math-label">Pyxelの標準パレットのみ</p></div>
-<div class="spec-box"><p class="math-label">フォント</p><p class="spec-num">同梱フォント</p><p class="math-label">Pyxelに付属のもの</p></div>
-<div class="spec-box"><p class="math-label">キャラ</p><p class="spec-num">8×10ドット</p><p class="math-label">歩行は2コマ</p></div>
-</div>
-<p class="conclusion">「Pyxelで作る」と伝えたから、<span class="key">そのまま持ち込める絵</span>になった</p>
-</div>
-<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
-</section>
 <section id="prompt2">
 <h2 class="heading">② 動画を渡して、「まずは設計から」と頼む</h2>
 <div class="body">
@@ -310,9 +299,6 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
-<section id="statement" class="statement accent">
-<p class="big">動画が、仕様書になる</p>
-</section>
 <section id="conflict">
 <h2 class="heading">作る前に、数字の矛盾が見つかった</h2>
 <div class="body">
@@ -328,25 +314,94 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
 </section>
-<section id="undecided">
-<h2 class="heading">動画にない要素は、「提案」として分けて出てくる</h2>
+<section id="now">
+<h2 class="heading">動画をもとに開発した、いまの画面</h2>
 <div class="body">
-<div class="split">
-<div class="pane"><p class="pane-title">動画にあるもの → 設計にそのまま入る</p><p class="pane-text">8区画の画面<br>サウナ → 水風呂 → 外気浴の流れ<br>温度・ロウリュ・入浴料の設定<br>全国ランキング1位の目標</p></div>
-<div class="pane pane-on"><p class="pane-title key">動画にないもの → 自分が決める</p><p class="pane-text">客のタイプ3種<br>自動イベント（寒波・TV取材・故障）<br>小目標<br>ゲームオーバー条件</p></div>
+<div class="shots" style="align-items:center;justify-content:center">
+<div class="shot" style="flex:none;width:560px"><p class="cap sub">コンセプト動画</p><img class="px" style="width:560px;height:315px" src="img/scene-start.png" alt="コンセプト動画の1コマ。上から見た小さなサウナ施設"></div>
+<x-shape kind="arrow-right" class="arrow-m"></x-shape>
+<div class="shot" style="flex:none;width:960px"><p class="cap">いま：<span class="key">開発中の画面</span></p><img class="px" style="width:960px;height:540px" src="img/game-full.png" alt="THE SAUNAの開発中の画面。真夜中のサウナが客で埋まり、満員御礼と表示されている"></div>
 </div>
-<p class="conclusion">どこまで決めて、どこが<span class="key">まだ決まっていないか</span>が見える</p>
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="goal">
+<h2 class="heading">目的を「5年以内にムシュランに選ばれる」に変えた</h2>
+<div class="body">
+<div class="shots" style="align-items:center;justify-content:center">
+<div class="shot" style="flex:none;width:560px"><p class="cap sub">動画：全国ランキング1位</p><img class="px" style="width:560px;height:315px" src="img/scene-grow.png" alt="コンセプト動画の1コマ。全8部屋の大型施設"></div>
+<x-shape kind="arrow-right" class="arrow-m"></x-shape>
+<div class="shot" style="flex:none;width:800px"><p class="cap">いま：<span class="key">5年以内にムシュランに選ばれる</span></p><img class="px" style="width:800px;height:450px" src="img/game-award.png" alt="THE SAUNAの開発中の画面。第1回ムシュランの採点結果"></div>
+</div>
+<p class="conclusion">モチーフは、サウナ好きなら誰もが知っている<span class="key">サウナシュラン</span></p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="judges">
+<h2 class="heading">そのために、サウナ審査員の要素を入れた</h2>
+<div class="body">
+<div class="cols" style="gap:56px">
+<img class="px" style="width:1024px;height:576px;flex:none" src="img/game-judges.png" alt="THE SAUNAの開発中の画面。審査員の協議。5人の審査員がそれぞれコメントしている">
+<div class="side-list">
+<p class="side-item">熱・休・湯・食・物。<br><span class="key">5人の審査員</span>が協議する</p>
+<p class="side-item">審査員のひとこと<br>「お風呂があれば推せた」</p>
+<p class="note">※ 開発中の画面です</p>
+</div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="chain">
+<h2 class="heading">「5年以内」という制約から、実績が生まれた</h2>
+<div class="body">
+<div class="flow">
+<div class="step"><p class="box">目的</p><p class="q">5年以内に、ムシュランに選ばれる</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box">審査員</p><p class="q">選ぶ人として、サウナ審査員を入れる</p></div><x-shape kind="arrow-right" class="arrow-r"></x-shape>
+<div class="step"><p class="box" style="border-color:#34D399;color:#34D399">実績</p><p class="q">「水風呂なしでムシュランを目指す」など</p></div>
+</div>
+<p class="conclusion">どれも、最初のコンセプト動画には<span class="key">なかった</span>もの</p>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="more">
+<h2 class="heading">ほかにも、動画になかった要素が増えた</h2>
+<div class="body">
+<div class="grid3">
+<div class="cell"><p class="cell-cap">指で置いて、建てる</p><img class="cell-img px" src="img/game-build.png" alt="THE SAUNAの開発中の画面。売店を建てる画面"></div>
+<div class="cell"><p class="cell-cap">内装のこだわりを選ぶ</p><img class="cell-img px" src="img/game-custom.png" alt="THE SAUNAの開発中の画面。木・音・明かりを選ぶ画面"></div>
+<div class="cell"><p class="cell-cap">珍客とハプニング</p><img class="cell-img px" src="img/game-guest.png" alt="THE SAUNAの開発中の画面。珍客あらわる。我慢くらべの二人組"></div>
+<div class="cell"><p class="cell-cap">都心・小江戸・湖畔の森、3つの舞台</p><img class="cell-img px" src="img/game-stage.png" alt="THE SAUNAの開発中の画面。雪の湖畔のサウナ"></div>
+<div class="cell"><p class="cell-cap">1年のまとめと、店の称号</p><img class="cell-img px" src="img/game-year.png" alt="THE SAUNAの開発中の画面。1年目のまとめの画面"></div>
+<div class="cell"><p class="cell-cap">お客さんの名言・迷言</p><img class="cell-img px" src="img/game-quotes.png" alt="THE SAUNAの開発中の画面。お客さんの名言・迷言の一覧"></div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営　※ 開発中の画面です</p>
+</section>
+<section id="mvp">
+<h2 class="heading">動画は、この図の最初の「スケートボード」</h2>
+<div class="body">
+<div class="cols" style="gap:64px">
+<img style="width:798px;height:600px;flex:none;object-fit:contain;border:2px solid #5B6472;border-radius:10px;background:#FFFFFF" src="img/mvp-kniberg.png" alt="Henrik Knibergの図。上段は車輪、車台と部品から順に作り、最後にだけ車になる。下段はスケートボード、キックボード、自転車、バイク、車と、毎回乗れるものを作る">
+<div class="side-list">
+<p class="note">アジャイル開発でよく引用される図</p>
+<p class="side-item">部品から順に作らない</p>
+<p class="side-item">最初から<span class="key">全体が見えるもの</span>を作り、<br>見ながら育てる</p>
+<p class="note">出典：Henrik Kniberg<br>「Making sense of MVP<br>(Minimum Viable Product)」</p>
+</div>
+</div>
+</div>
+<p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
+</section>
+<section id="statement" class="statement accent">
+<p class="big">たたき台があると、<br>アイデアが膨らみやすい</p>
 </section>
 <section id="summary">
 <h2 class="heading">まとめ</h2>
 <div class="body">
 <ul class="bullets summary">
 <li>ゲーム開発にならい、作る前に<span class="key">コンセプト動画</span>を作る</li>
-<li>動画は、<span class="key">開発先の制約</span>を伝えて描いてもらう</li>
 <li>動画を渡して<span class="key">「まずは設計から」</span>と頼む</li>
-<li>矛盾と未決定の点を、<span class="key">作る前に</span>判断する</li>
+<li>動画を<span class="key">たたき台</span>にして、アイデアを膨らませる</li>
 </ul>
 </div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
