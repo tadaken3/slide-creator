@@ -13,6 +13,7 @@
 | [CLAUDE.md](CLAUDE.md) | Claude がスライドを作るときの手順と決まり |
 | [profiles/ken-t.md](profiles/ken-t.md) | Ken.T（副業用）：自己紹介の文面、アイコン、配色、語り口、告知、リンクとQRコード |
 | [examples/slides.html](examples/slides.html) | 完成例：標準ページと図解ページ（画像は `examples/standard.png`、`examples/diagram.png`） |
+| [examples/ken-t-profile.html](examples/ken-t-profile.html) | 完成例：Ken.T の自己紹介ページ（画像は `examples/ken-t-profile.png`） |
 | [examples/ken-t-dark.png](examples/ken-t-dark.png) | 完成例：Ken.T 名義の暗い地の資料（9枚の抜粋） |
 
 スライドを作るときは、先にストーリー構成を固め、その後でデザインを当てる。
