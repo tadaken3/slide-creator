@@ -10,8 +10,8 @@
 | --- | --- |
 | [guidelines/story.md](guidelines/story.md) | ストーリー構成：全体の骨格、本論の組み立て、タイトル、見出しと言葉、締め方、聞き手の印象の確認 |
 | [guidelines/design.md](guidelines/design.md) | デザイン：色の役割、文字、ページの種類、図解、実物の見せ方 |
-| [CLAUDE.md](CLAUDE.md) | Claude がスライドを作るときの手順と決まり |
-| [profiles/ken-t.md](profiles/ken-t.md) | Ken.T（副業用）：自己紹介の文面、アイコン、配色、語り口、告知、リンクとQRコード |
+| [CLAUDE.md](CLAUDE.md) | Claude がスライドを作るときの手順と決まり、このリポジトリを直すときの決まり |
+| [profiles/ken-t.md](profiles/ken-t.md) | Ken.T（個人開発・副業の名義）：自己紹介の文面、アイコン、配色、語り口、告知、リンクとQRコード |
 | [examples/slides.html](examples/slides.html) | 完成例：標準ページと図解ページ（画像は `examples/standard.png`、`examples/diagram.png`） |
 | [examples/ken-t-slides.html](examples/ken-t-slides.html) | 完成例：Ken.T 名義の型になる5枚。表紙、自己紹介、循環の図、呼びかけ、Appendix（画像は `examples/ken-t-cover.png`、`ken-t-profile.png`、`ken-t-loop.png`、`ken-t-next.png`、`ken-t-appendix.png`） |
 | [examples/ken-t-dark.png](examples/ken-t-dark.png) | 完成例：Ken.T 名義の暗い地の資料（9枚の抜粋） |
