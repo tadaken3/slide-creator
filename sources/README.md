@@ -11,6 +11,7 @@
 | `02-meta-ai.md` | AIによるまとめ（Meta AI） |
 | `03-theme-kousei-tone.md` | AIによるまとめ（テーマ・構成・トーン） |
 | `04-kata-no-gengoka-report.md` | AIによるまとめ（型の言語化レポート） |
+| `06-reel-ban-no-kiroku.md` | スライドをリール用（縦 9:16）に作り替えたときの記録。`guidelines/reel.md` の決まりはすべてこれを根拠にしている |
 
 いずれも原文のまま保存している。
 

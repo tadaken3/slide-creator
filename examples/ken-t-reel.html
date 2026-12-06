@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完成例：Ken.T 名義のリール用（縦 9:16）14枚</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+/* 縦 9:16 のカードを1枚ずつ横に送る。カードの中の寸法はすべてカード幅に対する比率（cqw）。1080px幅なら 1cqw = 10.8px */
+:root {
+  color-scheme: dark;
+  --base: #0B1020;      /* ベース（Ken.T の配色） */
+  --text: #F2F5F3;      /* 文字 */
+  --accent: #34D399;    /* アクセント */
+  --box: #151B2E;       /* 箱の地 */
+  --muted: #9AA3AF;     /* 控えめ */
+  --note: #C3CAD3;      /* 注記 */
+  --line: #5B6472;      /* 枠 */
+  --page: #05070F;      /* カードの外 */
+  --font: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); display: flex; flex-direction: column; }
+p, h1, h2, ul { margin: 0; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar .name { font-size: 15px; font-weight: 700; margin-right: auto; }
+.bar .count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+.btn { font: inherit; font-size: 14px; color: var(--text); background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--base); border-color: var(--accent); font-weight: 700; }
+
+.scroller { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding-bottom: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.card { position: relative; width: min(calc(100vw - 32px), calc((100dvh - 86px) * 9 / 16)); aspect-ratio: 9 / 16; max-width: 100%; container-type: inline-size; overflow: hidden; background: var(--base); color: var(--text); }
+.card.accent { background: var(--accent); color: var(--base); }
+/* リールの画面で隠れない範囲に中身を置く：上 24cqw、下 38cqw、右 12cqw を空ける */
+.in { position: absolute; top: 24cqw; bottom: 38cqw; left: 7.4cqw; right: 12cqw; display: flex; flex-direction: column; justify-content: center; gap: 4cqw; }
+
+.key { color: var(--accent); font-weight: 700; }
+.lead { font-size: 6cqw; line-height: 1.4; font-weight: 700; }
+.giant { font-size: 15cqw; line-height: 1.2; font-weight: 700; }
+.g13 { font-size: 13cqw; }
+.g10 { font-size: 10.5cqw; line-height: 1.3; }
+.sub { font-size: 4.4cqw; line-height: 1.55; color: var(--note); }
+.accent .sub { color: var(--base); }
+.loc { font-size: 3.4cqw; line-height: 1; color: var(--muted); }
+.h { font-size: 6.4cqw; line-height: 1.3; font-weight: 700; padding-bottom: 2.4cqw; border-bottom: 0.45cqw solid var(--accent); }
+.note { font-size: 3.6cqw; line-height: 1.5; color: var(--note); }
+.b { font-size: 4.4cqw; line-height: 1.5; padding-left: 5cqw; display: flex; flex-direction: column; gap: 3.4cqw; }
+.b.sum { font-size: 4.9cqw; gap: 5cqw; }
+
+/* 表紙 */
+.cover-key { font-size: 21cqw; white-space: nowrap; line-height: 1.15; font-weight: 700; color: var(--accent); }
+.cover-rest { font-size: 10cqw; line-height: 1.2; font-weight: 700; }
+.sign { display: flex; align-items: center; gap: 3cqw; margin-top: 6cqw; }
+.sign img { width: 11cqw; height: 11cqw; border-radius: 50%; object-fit: cover; }
+.sign p { font-size: 3.7cqw; line-height: 1.45; font-weight: 700; }
+
+/* 6工程の輪（縦） */
+.loop { position: relative; display: flex; flex-direction: column; gap: 2.2cqw; padding-right: 6.5cqw; }
+.step { display: flex; align-items: center; gap: 3cqw; height: 10cqw; padding: 0 3.4cqw; border: 0.3cqw solid var(--text); border-radius: 1.4cqw; background: var(--box); position: relative; }
+.step + .step::before { content: ""; position: absolute; left: 50%; top: -2.4cqw; margin-left: -1.2cqw; border-left: 1.2cqw solid transparent; border-right: 1.2cqw solid transparent; border-top: 1.9cqw solid var(--text); }
+.step .no { font-size: 3.6cqw; font-weight: 700; color: var(--accent); width: 3cqw; }
+.step .nm { font-size: 5.4cqw; font-weight: 700; line-height: 1.2; white-space: nowrap; flex: none; }
+.step .tl { margin-left: auto; font-size: 3.4cqw; line-height: 1.3; text-align: right; white-space: nowrap; }
+.back { position: absolute; right: 0; top: 5cqw; bottom: 5cqw; width: 4.2cqw; border: 0.3cqw solid var(--text); border-left: none; border-radius: 0 1.6cqw 1.6cqw 0; }
+.back::before { content: ""; position: absolute; left: -2.3cqw; top: -1.35cqw; border-top: 1.2cqw solid transparent; border-bottom: 1.2cqw solid transparent; border-right: 1.9cqw solid var(--text); }
+
+/* 工程の現在地 */
+.dots { display: flex; gap: 2cqw; }
+.dot { width: 9cqw; height: 9cqw; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4cqw; font-weight: 700; border: 0.3cqw solid var(--line); color: var(--line); }
+.dot.on { background: var(--accent); border-color: var(--accent); color: var(--base); }
+
+/* 担い手の対応 */
+.pairs { display: flex; flex-direction: column; gap: 2cqw; }
+.pair { padding: 2cqw 3.6cqw; border: 0.3cqw solid var(--line); border-radius: 1.4cqw; background: var(--box); display: flex; flex-direction: column; gap: 0.6cqw; }
+.pair .was { font-size: 3.6cqw; line-height: 1.4; color: var(--note); }
+.pair .now { font-size: 5cqw; line-height: 1.35; font-weight: 700; color: var(--accent); }
+
+/* 画面 */
+.shot { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border: 0.25cqw solid var(--line); border-radius: 1.2cqw; display: block; }
+.body { font-size: 4.4cqw; line-height: 1.55; }
+.call { font-size: 4.9cqw; line-height: 1.4; font-weight: 700; }
+
+/* 自己紹介 */
+.id { display: flex; align-items: center; gap: 4cqw; }
+.id img { width: 19cqw; height: 19cqw; border-radius: 50%; object-fit: cover; }
+.id p { font-size: 12cqw; line-height: 1.1; font-weight: 700; }
+.motto { font-size: 5.2cqw; line-height: 1.4; font-weight: 700; color: var(--accent); }
+.apps { display: flex; flex-direction: column; gap: 2cqw; }
+.app { display: flex; align-items: center; gap: 3cqw; padding: 1.8cqw 3cqw; border: 0.3cqw solid var(--text); border-radius: 1.4cqw; background: var(--box); }
+.app img { width: 8cqw; height: 8cqw; object-fit: contain; }
+.app p { font-size: 4.6cqw; line-height: 1.3; font-weight: 700; }
+.handle { font-size: 7.4cqw; line-height: 1.3; font-weight: 700; color: var(--accent); }
+
+/* リールの画面に重なる範囲の目安 */
+.safe { position: absolute; inset: 0; pointer-events: none; }
+.safe i { position: absolute; background: repeating-linear-gradient(135deg, rgba(255,255,255,.20) 0 1.2cqw, rgba(255,255,255,.07) 1.2cqw 2.4cqw); outline: 0.2cqw dashed rgba(255,255,255,.7); outline-offset: -0.2cqw; }
+.safe .t { left: 0; right: 0; top: 0; height: 22cqw; }
+.safe .bt { left: 0; right: 0; bottom: 0; height: 36cqw; }
+.safe .r { right: 0; width: 11cqw; bottom: 36cqw; height: 52cqw; }
+body:not(.show-safe) .safe { display: none; }
+
+@media (prefers-reduced-motion: no-preference) { .scroller { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <p class="name">Macなし開発 リール版（9:16）</p>
+  <button class="btn" id="safe" type="button" aria-pressed="false">重なる範囲を表示</button>
+  <button class="btn" id="auto" type="button" aria-pressed="false">自動送り</button>
+  <button class="btn" id="prev" type="button" aria-label="前のカード">←</button>
+  <p class="count" id="count">1 / 15</p>
+  <button class="btn" id="next" type="button" aria-label="次のカード">→</button>
+</div>
+
+<div class="scroller" id="scroller" tabindex="0" aria-label="リール用のカード">
+
+<div class="slide" data-sec="2"><section class="card" id="c-hook"><div class="in" style="gap:1cqw">
+<h1 class="cover-key">Macなし</h1>
+<p class="cover-rest">でiOSアプリを<br>開発しています</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card accent" id="c-answer"><div class="in" style="gap:3cqw">
+<h2 class="giant">Macを<br>開かずに、</h2>
+<p class="lead">分析から配信まで<br>回しています。</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-flow"><div class="in" style="gap:3.4cqw">
+<h2 class="h">分析から配信まで、<br>6つの工程を一周する</h2>
+<div class="loop">
+<div class="step"><p class="no">1</p><p class="nm">分析</p><p class="tl">muse</p></div>
+<div class="step"><p class="no">2</p><p class="nm">起票</p><p class="tl">GitHub Issues</p></div>
+<div class="step"><p class="no">3</p><p class="nm">開発</p><p class="tl">Claude Code</p></div>
+<div class="step"><p class="no">4</p><p class="nm">ビルド</p><p class="tl" style="font-size:2.9cqw">Xcode Cloud か GitHub Actions<br>→ TestFlight</p></div>
+<div class="step"><p class="no">5</p><p class="nm">確認</p><p class="tl">iPhone</p></div>
+<div class="step"><p class="no">6</p><p class="nm">配信</p><p class="tl">App Store Connect</p></div>
+<div class="back" role="img" aria-label="配信から分析へ戻る矢印"></div>
+</div>
+<p class="note">配信後の数字（RevenueCat /<br>App Store Connect）を、また分析へ</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card" id="c-nomac"><div class="in" style="gap:3cqw">
+<p class="lead">この一周に、</p>
+<h2 class="giant"><span class="key">Mac</span>は<br>出てこない</h2>
+<p class="sub">ビルドも署名も、手元のMacではなく<br>クラウドで行う</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-step1"><div class="in">
+<p class="loc">工程 1–2 ｜ 決める</p>
+<h2 class="h">数字を読んで、<br>やることをIssueに書く</h2>
+<div class="dots" role="img" aria-label="6工程のうち1と2"><p class="dot on">1</p><p class="dot on">2</p><p class="dot">3</p><p class="dot">4</p><p class="dot">5</p><p class="dot">6</p></div>
+<ul class="b">
+<li>museで、RevenueCat と<br>App Store Connect の数字を<span class="key">分析</span>する</li>
+<li>見つけた課題と打ち手を、<br>GitHubの<span class="key">Issue</span>に書く</li>
+<li>Issueが、そのまま<br>Claude Code への<span class="key">指示書</span>になる</li>
+</ul>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-step2"><div class="in">
+<p class="loc">工程 3–4 ｜ 作る</p>
+<h2 class="h">Issueを渡すと、<br>クラウドの中で<br>実装からビルドまで進む</h2>
+<div class="dots" role="img" aria-label="6工程のうち3と4"><p class="dot">1</p><p class="dot">2</p><p class="dot on">3</p><p class="dot on">4</p><p class="dot">5</p><p class="dot">6</p></div>
+<ul class="b">
+<li>Claude Code が Issue を読み、<br><span class="key">クラウド上</span>で実装する</li>
+<li>ビルドと<span class="key">署名</span>は、Xcode Cloud か<br>GitHub Actions の<br>Macランナーが担う</li>
+<li>できたビルドは、<br><span class="key">TestFlight</span> に届く</li>
+</ul>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-step3"><div class="in">
+<p class="loc">工程 5–6 ｜ 確かめて出す</p>
+<h2 class="h">iPhoneで触って確かめ、<br>App Store Connectから<br>配信する</h2>
+<div class="dots" role="img" aria-label="6工程のうち5と6"><p class="dot">1</p><p class="dot">2</p><p class="dot">3</p><p class="dot">4</p><p class="dot on">5</p><p class="dot on">6</p></div>
+<ul class="b">
+<li>TestFlight から、自分の<br><span class="key">iPhone</span> にインストールする</li>
+<li>実機で触り、<br>直したい点は <span class="key">Issue</span> に戻す</li>
+<li>問題がなければ、<br>App Store Connect で<br><span class="key">審査に出して配信</span>する</li>
+</ul>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-roles"><div class="in" style="gap:3.4cqw">
+<h2 class="h">Macの仕事は、<br>クラウドのサービスが<br>分担している</h2>
+<div class="pairs">
+<div class="pair"><p class="was">コードを書く</p><p class="now">Claude Code</p></div>
+<div class="pair"><p class="was">ビルドして署名する</p><p class="now">Xcode Cloud か GitHub Actions</p></div>
+<div class="pair"><p class="was">実機に入れて試す</p><p class="now">TestFlight と iPhone</p></div>
+<div class="pair"><p class="was">審査に出して配信する</p><p class="now">App Store Connect</p></div>
+</div>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide" data-sec="6"><section class="card" id="c-summary"><div class="in" style="gap:6cqw">
+<h2 class="h">まとめ</h2>
+<ul class="b sum">
+<li>分析から配信までの6工程は、<br><span class="key">Macなし</span>で一周できる</li>
+<li><span class="key">Issue</span>を起点にすると、<br>分析と開発が一つの輪でつながる</li>
+<li>Macの仕事はクラウドに任せ、<br>自分は<span class="key">判断と確認</span>に集中しよう</li>
+</ul>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card" id="c-next"><div class="in" style="gap:3cqw">
+<p class="lead key">次の一歩</p>
+<h2 class="giant g10">まず1つの<br>Issueを、<br>Claude Codeに<br>渡してみよう</h2>
+<p class="sub">開発の輪が回りだしたら、<br>ビルドと配信へ広げていく</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card accent" id="c-closing"><div class="in" style="gap:2cqw">
+<p class="lead">あなたのアプリ開発に、</p>
+<h2 class="giant g13">Macは本当に<br>必要ですか？</h2>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card" id="c-sauna"><div class="in" style="gap:2.2cqw">
+<h2 class="h">開発中のゲーム<br>「THE SAUNA」も、<br>Macなしで作っている</h2>
+<img class="shot" src="ken-t-reel-sauna.png" alt="THE SAUNAのゲーム画面。真夜中のサウナに客が並び、「満員御礼！席がぜんぶ埋まった」と表示されている">
+<p class="note">※ 開発中の画面です</p>
+<p class="body">ビルドは、GitHub Actions の<br>Macランナーで行っている。</p>
+<p class="call">「THE SAUNA」のベータ版を<br><span class="key">遊んで</span>ください</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card" id="c-profile"><div class="in" style="gap:3.6cqw">
+<div class="id"><img src="../profiles/ken-t-icon.png" alt="Ken.Tのアイコン。ネオン風のおばけ"><p>Ken.T</p></div>
+<p class="motto">「1%良い選択を、毎日に。」</p>
+<p class="body">個人開発でiOSアプリ3本を運営し、<br>売上や購入後アンケートの<br>実データを公開しています。</p>
+<div class="apps">
+<p class="note">運営しているiOSアプリ</p>
+<div class="app"><img src="../profiles/ken-t-app-your-time.png" alt="Your Timeのアイコン"><p>Your Time</p></div>
+<div class="app"><img src="../profiles/ken-t-app-shun-memo.png" alt="旬で選ぶ買い物メモのアイコン"><p>旬で選ぶ買い物メモ</p></div>
+<div class="app"><img src="../profiles/ken-t-app-zen-timer.png" alt="Zen Timerのアイコン"><p>Zen Timer</p></div>
+</div>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+<div class="slide"><section class="card" id="c-follow"><div class="in" style="gap:5cqw">
+<div class="sign" style="margin-top:0"><img src="../profiles/ken-t-icon.png" alt="Ken.Tのアイコン"><p>Ken.T<br>個人開発でiOSアプリ3本を運営</p></div>
+<p class="lead">フォローすると、個人開発の<br>「うまくいったこと・<br>いかなかったこと」が<br>両方届きます。</p>
+<p class="handle" style="font-size:10cqw">フォローしてね<br>保存してね</p>
+</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
+
+</div>
+
+<script>
+(function () {
+  var sc = document.getElementById('scroller');
+  var slides = Array.prototype.slice.call(sc.querySelectorAll('.slide'));
+  var count = document.getElementById('count');
+  var autoBtn = document.getElementById('auto');
+  var safeBtn = document.getElementById('safe');
+  var timer = null;
+  function index() { return Math.round(sc.scrollLeft / sc.clientWidth); }
+  function show() { count.textContent = (index() + 1) + ' / ' + slides.length; }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    sc.scrollTo({ left: i * sc.clientWidth });
+  }
+  function stop() { clearTimeout(timer); timer = null; autoBtn.setAttribute('aria-pressed', 'false'); }
+  document.getElementById('prev').addEventListener('click', function () { stop(); go(index() - 1); });
+  document.getElementById('next').addEventListener('click', function () { stop(); go(index() + 1); });
+  sc.addEventListener('scroll', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { stop(); go(index() + 1); }
+    if (e.key === 'ArrowLeft') { stop(); go(index() - 1); }
+  });
+  autoBtn.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    autoBtn.setAttribute('aria-pressed', 'true');
+    go(0);
+    // 1枚ごとの秒数は data-sec で持つ。指定がなければ4秒
+    var cur = 0;
+    (function tick() {
+      var sec = Number(slides[cur].getAttribute('data-sec')) || 4;
+      timer = setTimeout(function () {
+        if (cur >= slides.length - 1) { stop(); return; }
+        cur += 1;
+        go(cur);
+        tick();
+      }, sec * 1000);
+    })();
+  });
+  safeBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('show-safe');
+    safeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  count.textContent = '1 / ' + slides.length;
+})();
+</script>
+</body>
+</html>
