@@ -10,8 +10,8 @@
 | [guidelines/design.md](guidelines/design.md) | 色・文字・レイアウト・図解 |
 | [guidelines/reel.md](guidelines/reel.md) | リール用（縦 9:16）の素材の作り方 |
 | [profiles/](profiles/) | 名義ごとの自己紹介、アイコン、配色、語り口、リンクとQRコード。今あるのは [Ken.T](profiles/ken-t.md) だけ |
-| [examples/](examples/) | 完成例。[slides.html](examples/slides.html)（明るい地の標準・図解）、[ken-t-slides.html](examples/ken-t-slides.html)（Ken.T 名義の5枚）、[ken-t-reel.html](examples/ken-t-reel.html)（Ken.T 名義のリール用7枚） |
-| [tools/](tools/) | [reel-shots.js](tools/reel-shots.js)：リール用のカードを1枚ずつ画像に書き出す |
+| [examples/](examples/) | 完成例。[slides.html](examples/slides.html)（明るい地の標準・図解）、[ken-t-slides.html](examples/ken-t-slides.html)（Ken.T 名義の5枚）、[ken-t-reel.html](examples/ken-t-reel.html)（Ken.T 名義のリール用7枚）、[ken-t-reel-video.html](examples/ken-t-reel-video.html)（Ken.T 名義のリール動画） |
+| [tools/](tools/) | [reel-shots.js](tools/reel-shots.js)：リール用のカードを1枚ずつ画像に書き出す。[reel-video.js](tools/reel-video.js)：リール動画を MP4 に書き出す |
 | [sources/](sources/) | ガイドラインの根拠にした資料と、作り替えの記録。原文のまま保存し、書き換えない |
 
 ## スライドを作る手順
