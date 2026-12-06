@@ -28,6 +28,7 @@
 - `sources/`：最初に書いたガイドと、各AIがまとめたスライドの特徴（原文のまま保存）
 - [sources/05-kojin-ban-henkan-no-kiroku.md](sources/05-kojin-ban-henkan-no-kiroku.md)：会社用の資料を個人用に作り替えたときの改善点の記録
 - [sources/06-reel-ban-no-kiroku.md](sources/06-reel-ban-no-kiroku.md)：スライドをリール用に作り替えたときの記録
+- [sources/07-boutou-hook-12sen.md](sources/07-boutou-hook-12sen.md)：参考として受け取った「冒頭フック12選」の控え
 - [sources/README.md](sources/README.md)：各決まりがどの資料で確認できたかの一覧
 - 過去の登壇資料：[speakerdeck.com/tadaken3](https://speakerdeck.com/tadaken3)（12本）、[speakerdeck.com/kent_code3](https://speakerdeck.com/kent_code3)（3本）
 
