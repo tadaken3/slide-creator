@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>完成例：Ken.T 名義のリール用（縦 9:16）14枚</title>
+<title>完成例：Ken.T 名義のリール用（縦 9:16）7枚</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
 /* 縦 9:16 のカードを1枚ずつ横に送る。カードの中の寸法はすべてカード幅に対する比率（cqw）。1080px幅なら 1cqw = 10.8px */
@@ -127,7 +127,7 @@ body:not(.show-safe) .safe { display: none; }
 <p class="cover-rest">でiOSアプリを<br>開発しています</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
 
-<div class="slide"><section class="card accent" id="c-answer"><div class="in" style="gap:3cqw">
+<div class="slide" data-sec="3"><section class="card accent" id="c-answer"><div class="in" style="gap:3cqw">
 <h2 class="giant">Macを<br>開かずに、</h2>
 <p class="lead">分析から配信まで<br>回しています。</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
@@ -146,96 +146,26 @@ body:not(.show-safe) .safe { display: none; }
 <p class="note">配信後の数字（RevenueCat /<br>App Store Connect）を、また分析へ</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
 
-<div class="slide"><section class="card" id="c-nomac"><div class="in" style="gap:3cqw">
+<div class="slide" data-sec="3"><section class="card" id="c-nomac"><div class="in" style="gap:3cqw">
 <p class="lead">この一周に、</p>
 <h2 class="giant"><span class="key">Mac</span>は<br>出てこない</h2>
 <p class="sub">ビルドも署名も、手元のMacではなく<br>クラウドで行う</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
 
-<div class="slide" data-sec="6"><section class="card" id="c-step1"><div class="in">
-<p class="loc">工程 1–2 ｜ 決める</p>
-<h2 class="h">数字を読んで、<br>やることをIssueに書く</h2>
-<div class="dots" role="img" aria-label="6工程のうち1と2"><p class="dot on">1</p><p class="dot on">2</p><p class="dot">3</p><p class="dot">4</p><p class="dot">5</p><p class="dot">6</p></div>
-<ul class="b">
-<li>museで、RevenueCat と<br>App Store Connect の数字を<span class="key">分析</span>する</li>
-<li>見つけた課題と打ち手を、<br>GitHubの<span class="key">Issue</span>に書く</li>
-<li>Issueが、そのまま<br>Claude Code への<span class="key">指示書</span>になる</li>
-</ul>
+<div class="slide" data-sec="4"><section class="card" id="c-sauna"><div class="in" style="gap:2.2cqw">
+<h2 class="h">開発中のゲーム<br>「THE SAUNA」も、<br>Macなしで作っている</h2>
+<img class="shot" src="ken-t-reel-sauna.png" alt="THE SAUNAのゲーム画面。真夜中のサウナに客が並び、「満員御礼！席がぜんぶ埋まった」と表示されている">
+<p class="note">※ 開発中の画面です</p>
+<p class="body">ビルドは、GitHub Actions の<br>Macランナーで行っている。</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
 
-<div class="slide" data-sec="6"><section class="card" id="c-step2"><div class="in">
-<p class="loc">工程 3–4 ｜ 作る</p>
-<h2 class="h">Issueを渡すと、<br>クラウドの中で<br>実装からビルドまで進む</h2>
-<div class="dots" role="img" aria-label="6工程のうち3と4"><p class="dot">1</p><p class="dot">2</p><p class="dot on">3</p><p class="dot on">4</p><p class="dot">5</p><p class="dot">6</p></div>
-<ul class="b">
-<li>Claude Code が Issue を読み、<br><span class="key">クラウド上</span>で実装する</li>
-<li>ビルドと<span class="key">署名</span>は、Xcode Cloud か<br>GitHub Actions の<br>Macランナーが担う</li>
-<li>できたビルドは、<br><span class="key">TestFlight</span> に届く</li>
-</ul>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide" data-sec="6"><section class="card" id="c-step3"><div class="in">
-<p class="loc">工程 5–6 ｜ 確かめて出す</p>
-<h2 class="h">iPhoneで触って確かめ、<br>App Store Connectから<br>配信する</h2>
-<div class="dots" role="img" aria-label="6工程のうち5と6"><p class="dot">1</p><p class="dot">2</p><p class="dot">3</p><p class="dot">4</p><p class="dot on">5</p><p class="dot on">6</p></div>
-<ul class="b">
-<li>TestFlight から、自分の<br><span class="key">iPhone</span> にインストールする</li>
-<li>実機で触り、<br>直したい点は <span class="key">Issue</span> に戻す</li>
-<li>問題がなければ、<br>App Store Connect で<br><span class="key">審査に出して配信</span>する</li>
-</ul>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide" data-sec="6"><section class="card" id="c-roles"><div class="in" style="gap:3.4cqw">
-<h2 class="h">Macの仕事は、<br>クラウドのサービスが<br>分担している</h2>
-<div class="pairs">
-<div class="pair"><p class="was">コードを書く</p><p class="now">Claude Code</p></div>
-<div class="pair"><p class="was">ビルドして署名する</p><p class="now">Xcode Cloud か GitHub Actions</p></div>
-<div class="pair"><p class="was">実機に入れて試す</p><p class="now">TestFlight と iPhone</p></div>
-<div class="pair"><p class="was">審査に出して配信する</p><p class="now">App Store Connect</p></div>
-</div>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide" data-sec="6"><section class="card" id="c-summary"><div class="in" style="gap:6cqw">
-<h2 class="h">まとめ</h2>
-<ul class="b sum">
-<li>分析から配信までの6工程は、<br><span class="key">Macなし</span>で一周できる</li>
-<li><span class="key">Issue</span>を起点にすると、<br>分析と開発が一つの輪でつながる</li>
-<li>Macの仕事はクラウドに任せ、<br>自分は<span class="key">判断と確認</span>に集中しよう</li>
-</ul>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide"><section class="card" id="c-next"><div class="in" style="gap:3cqw">
+<div class="slide" data-sec="4"><section class="card" id="c-next"><div class="in" style="gap:3cqw">
 <p class="lead key">次の一歩</p>
 <h2 class="giant g10">まず1つの<br>Issueを、<br>Claude Codeに<br>渡してみよう</h2>
 <p class="sub">開発の輪が回りだしたら、<br>ビルドと配信へ広げていく</p>
 </div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
 
-<div class="slide"><section class="card accent" id="c-closing"><div class="in" style="gap:2cqw">
-<p class="lead">あなたのアプリ開発に、</p>
-<h2 class="giant g13">Macは本当に<br>必要ですか？</h2>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide"><section class="card" id="c-sauna"><div class="in" style="gap:2.2cqw">
-<h2 class="h">開発中のゲーム<br>「THE SAUNA」も、<br>Macなしで作っている</h2>
-<img class="shot" src="ken-t-reel-sauna.png" alt="THE SAUNAのゲーム画面。真夜中のサウナに客が並び、「満員御礼！席がぜんぶ埋まった」と表示されている">
-<p class="note">※ 開発中の画面です</p>
-<p class="body">ビルドは、GitHub Actions の<br>Macランナーで行っている。</p>
-<p class="call">「THE SAUNA」のベータ版を<br><span class="key">遊んで</span>ください</p>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide"><section class="card" id="c-profile"><div class="in" style="gap:3.6cqw">
-<div class="id"><img src="../profiles/ken-t-icon.png" alt="Ken.Tのアイコン。ネオン風のおばけ"><p>Ken.T</p></div>
-<p class="motto">「1%良い選択を、毎日に。」</p>
-<p class="body">個人開発でiOSアプリ3本を運営し、<br>売上や購入後アンケートの<br>実データを公開しています。</p>
-<div class="apps">
-<p class="note">運営しているiOSアプリ</p>
-<div class="app"><img src="../profiles/ken-t-app-your-time.png" alt="Your Timeのアイコン"><p>Your Time</p></div>
-<div class="app"><img src="../profiles/ken-t-app-shun-memo.png" alt="旬で選ぶ買い物メモのアイコン"><p>旬で選ぶ買い物メモ</p></div>
-<div class="app"><img src="../profiles/ken-t-app-zen-timer.png" alt="Zen Timerのアイコン"><p>Zen Timer</p></div>
-</div>
-</div><div class="safe"><i class="t"></i><i class="bt"></i><i class="r"></i></div></section></div>
-
-<div class="slide"><section class="card" id="c-follow"><div class="in" style="gap:5cqw">
+<div class="slide" data-sec="4"><section class="card" id="c-follow"><div class="in" style="gap:5cqw">
 <div class="sign" style="margin-top:0"><img src="../profiles/ken-t-icon.png" alt="Ken.Tのアイコン"><p>Ken.T<br>個人開発でiOSアプリ3本を運営</p></div>
 <p class="lead">フォローすると、個人開発の<br>「うまくいったこと・<br>いかなかったこと」が<br>両方届きます。</p>
 <p class="handle" style="font-size:10cqw">フォローしてね<br>保存してね</p>

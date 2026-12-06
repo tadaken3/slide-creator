@@ -10,7 +10,7 @@
 | [guidelines/design.md](guidelines/design.md) | 色・文字・レイアウト・図解 |
 | [guidelines/reel.md](guidelines/reel.md) | リール用（縦 9:16）の素材の作り方 |
 | [profiles/](profiles/) | 名義ごとの自己紹介、アイコン、配色、語り口、リンクとQRコード。今あるのは [Ken.T](profiles/ken-t.md) だけ |
-| [examples/](examples/) | 完成例。[slides.html](examples/slides.html)（明るい地の標準・図解）、[ken-t-slides.html](examples/ken-t-slides.html)（Ken.T 名義の5枚）、[ken-t-reel.html](examples/ken-t-reel.html)（Ken.T 名義のリール用14枚） |
+| [examples/](examples/) | 完成例。[slides.html](examples/slides.html)（明るい地の標準・図解）、[ken-t-slides.html](examples/ken-t-slides.html)（Ken.T 名義の5枚）、[ken-t-reel.html](examples/ken-t-reel.html)（Ken.T 名義のリール用7枚） |
 | [tools/](tools/) | [reel-shots.js](tools/reel-shots.js)：リール用のカードを1枚ずつ画像に書き出す |
 | [sources/](sources/) | ガイドラインの根拠にした資料と、作り替えの記録。原文のまま保存し、書き換えない |
 
@@ -45,7 +45,7 @@
 - 既存の資料を別の場に作り替えるときは、story.md の「3-1. 既存の資料を別の場に作り替える」に沿って、外すものを先に洗い出す。
 - 色やレイアウトの案を選んでもらうときは、言葉で説明せず、同じページを並べた画像で見せる。
 - 文字の大きさや中身を変えたら、描画して折り返しとはみ出しを確かめてから渡す。
-- リール用の素材を頼まれたら、[guidelines/reel.md](guidelines/reel.md) に沿って作る。通常のスライドとは別の資料にする。★
+- リール用の素材を頼まれたら、[guidelines/reel.md](guidelines/reel.md) に沿って作る。通常のスライドとは別の資料にし、スライドを全部移さず、動画として見られる前提で絞る。★
 - 画像を外から取ってきたときは、どこから取ったかと解像度を報告する。
 
 ## このリポジトリを直すとき
