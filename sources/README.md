@@ -12,6 +12,7 @@
 | `03-theme-kousei-tone.md` | AIによるまとめ（テーマ・構成・トーン） |
 | `04-kata-no-gengoka-report.md` | AIによるまとめ（型の言語化レポート） |
 | `06-reel-ban-no-kiroku.md` | スライドをリール用（縦 9:16）に作り替えたときの記録。`guidelines/reel.md` の決まりはすべてこれを根拠にしている |
+| `07-boutou-hook-12sen.md` | 受け取った「冒頭フック12選」（X の投稿）の控え。図の言葉を書き写したもの。`guidelines/reel.md` 3-4 の12の型の根拠 |
 
 いずれも原文のまま保存している。
 
