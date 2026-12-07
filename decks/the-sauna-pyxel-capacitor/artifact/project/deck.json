@@ -33,6 +33,7 @@
   "summary",
   "next",
   "closing",
+  "beta",
   "appendix"
  ],
  "sections": {
@@ -53,7 +54,7 @@
    "start": "see"
   },
   "s5": {
-   "description": "iOS のビルド、まとめ、次の接点、締めの一言、Appendix。",
+   "description": "iOS のビルド、まとめ、次の一歩、締めの一言、ベータ版の案内、Appendix。",
    "start": "build"
   }
  },
