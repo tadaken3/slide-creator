@@ -54,7 +54,7 @@ A を先に作り、B と C は A の「次に試すこと」に置いておく�
 | 12 | 実例 | AI が画面をキャプチャして、表示崩れを自分で直す |
 | 13 | 実例（山場） | AI に○回プレイさせて、ゲームバランスを調べる |
 | 14 | 結果 | （調整前後の数字。例：クリア率、調整にかかった時間） |
-| 15 | 留保 | ストア提出のビルドには今も Mac が要る |
+| 15 | 残る Mac の出番 | iOS のビルドは GitHub Actions の Mac ランナーに任せる |
 | 16 | まとめ | 3行（今日話すことと対応） |
 | 17 | 次の接点 | 自分のスタックを「動かせる・見える・触れる」で点検しよう |
 | 18 | 締めの一言 | あなたのプロダクト、AI は触れますか？ |
@@ -63,7 +63,7 @@ A を先に作り、B と C は A の「次に試すこと」に置いておく�
 ## 5. 調べてわかったこと
 
 - **Pyxel の 3D**：Pyxel 3.0 で「Pyxel Cube」というレトロ 3D ゲームエンジンが組み込まれた。`pyxel.cube` を import して使う。3D モデルは GLB 形式で、作者は Blockbench での作成を勧めている（[作者 kitao さんの Qiita 記事](https://qiita.com/kitao/items/a4bb603b12bdf6694656)）。
-- **Capacitor**：Web アプリを iOS / Android アプリにする仕組み。公式にゲーム向けのガイドがあり、Phaser の例が載っている（[Capacitor: Games](https://capacitorjs.com/docs/guides/games)）。iOS のネイティブビルドは Xcode を使うので、Mac が要る点は変わらない。
+- **Capacitor**：Web アプリを iOS / Android アプリにする仕組み。公式にゲーム向けのガイドがあり、Phaser の例が載っている（[Capacitor: Games](https://capacitorjs.com/docs/guides/games)）。iOS のネイティブビルドは Xcode を使うので Mac が要るが、THE SAUNA では GitHub Actions の Mac ランナーで回している（本人談）。手元に Mac がなくても、開発からビルドまで通せる。
 - **類似のブラウザ向けゲームライブラリ**（比較記事ベースで、独立した検証は少ない）
   - Phaser：コードで書く 2D ゲームの定番。情報量が多く、AI の回答が正確になりやすいという開発者の報告がある（[Phaser の比較記事](https://phaser.io/news/2026/04/phaser-vs-kaplay-vs-excalibur-2d-web-game-framework)、[3つ試した人の記事](https://jslegenddev.substack.com/p/i-tried-3-web-game-frameworks-so)）
   - KAPLAY：Kaboom を引き継いだコミュニティ版。試作やゲームジャム向き
@@ -77,7 +77,7 @@ A を先に作り、B と C は A の「次に試すこと」に置いておく�
 - Swift 版をやめた時期と、移行にかかった期間
 - AI がゲームを操作する方法（Playwright か、テスト用の入口をゲーム側に用意したか）
 - Pyxel の Web 版を Capacitor に載せるときに詰まった点（音、タッチ操作、読み込み時間など）
-- ストア提出のビルドを今どうしているか（手元の Mac か、クラウドのビルドか）
+- GitHub Actions の Mac ランナーでのビルド：1回にかかる時間、どこまで自動か（署名、TestFlight への配信、ストア提出）
 
 ## 7. B・C に進む場合の実験案
 
