@@ -3,7 +3,7 @@
 2026-12-07 時点の検討メモ。[ストーリー構成ガイド](../guidelines/story.md) の「個人開発のLT」の流れに当てはめた。
 「要確認」と書いた箇所は、実際の記録や数字で埋める必要がある。
 
-スライドは [decks/the-sauna-pyxel-capacitor/index.html](../decks/the-sauna-pyxel-capacitor/index.html)（21枚。アーティファクト版の元ファイルは `artifact/`）。デザインは前回の登壇資料「MacなしでiOSアプリを開発する」（2026年12月、Speaker Deck @kent_code3）の実物に合わせた：濃紺の地 #0A1020、緑のアクセント #34D399、左上の見出しに緑の下線、一文のページは緑の全面地。アイコン・QR コード・THE SAUNA の画面もこの資料から切り出した。
+スライドはアーティファクト（https://claude.ai/artifact/ELyiQVHC1RapHeqfEpHmHM 、21枚、Ken.T 名義の見た目）で作った。このリポジトリにはスライドそのものを置かない。
 
 ## 1. 聞き手と、発表後にしてほしいこと
 
