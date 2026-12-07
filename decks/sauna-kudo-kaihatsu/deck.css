@@ -1,0 +1,122 @@
+/* 色は役割で持つ（guidelines/design.md）。アクセントは本の表紙の紫。 */
+:root {
+  --base: #FBF9FB;    /* ベース */
+  --text: #24212A;    /* 文字 */
+  --accent: #B03FA8;  /* アクセント */
+  --muted: #6B6572;   /* 控えめ：注記、出典、識別表記 */
+  --rule: #D8D1DA;    /* 図の線、枠 */
+  --tint: #F3EAF2;    /* アクセントの薄い地 */
+  --paper: #FFFDFF;   /* 箱の地 */
+}
+
+body { font-family: 'Noto Sans JP', Arial, sans-serif; color: #24212A; }
+
+section {
+  background: #FBF9FB;
+  color: #24212A;
+  padding: 88px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+
+/* 全ページで揃えるもの */
+.loc { font-size: 24px; color: var(--muted); line-height: 1.2; margin-bottom: 16px; }
+.heading {
+  font-size: 60px; font-weight: 700; line-height: 1.3;
+  padding-bottom: 20px; border-bottom: 3px solid #B03FA8;
+}
+.footer {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer p { font-size: 24px; color: var(--muted); line-height: 1.2; }
+.pg::before { content: counter(page); font-size: 24px; color: #6B6572; line-height: 1.2; }
+
+/* 標準ページ */
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.bullets { font-size: 42px; line-height: 1.5; padding-left: 52px; }
+.bullets li { margin-top: 22px; margin-bottom: 22px; }
+.key { color: #B03FA8; font-weight: 700; }
+.note { font-size: 24px; color: var(--muted); line-height: 1.5; margin-top: 36px; }
+.conclusion { font-size: 42px; font-weight: 700; line-height: 1.4; text-align: center; margin-top: 40px; }
+.lead { font-size: 42px; line-height: 1.5; }
+
+/* 一文だけのページ */
+.one { justify-content: center; align-items: center; padding: 128px; }
+.one h1 { font-size: 88px; font-weight: 700; line-height: 1.45; text-align: center; }
+.one .sub { font-size: 42px; line-height: 1.5; text-align: center; margin-top: 48px; color: var(--muted); }
+
+/* 章扉 */
+.chapter { background: #B03FA8; justify-content: center; padding: 128px; }
+.chapter .no { font-size: 42px; font-weight: 700; color: #FBF9FB; line-height: 1.2; margin-bottom: 24px; }
+.chapter h1 { font-size: 120px; font-weight: 700; line-height: 1.25; color: #FBF9FB; }
+
+/* 表紙 */
+.cover { flex-direction: row; align-items: center; justify-content: space-between; padding: 128px; }
+.cover .txt { display: flex; flex-direction: column; width: 1000px; }
+.cover .eyebrow { font-size: 42px; font-weight: 700; line-height: 1.3; }
+.cover h1 { font-size: 120px; font-weight: 700; line-height: 1.25; color: #B03FA8; margin-top: 12px; }
+.cover .tag { font-size: 42px; line-height: 1.5; margin-top: 44px; }
+.cover .by { font-size: 30px; line-height: 1.4; color: var(--muted); margin-top: 72px; }
+.cover img { width: 581px; height: 824px; object-fit: cover; border: 2px solid #D8D1DA; }
+
+/* 図解の部品：箱・矢印 */
+.fig { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.row { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.box {
+  box-sizing: border-box; width: 320px; padding: 30px 16px;
+  border: 3px solid #24212A; border-radius: 12px; background: #FFFDFF;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.box h3 { font-size: 42px; font-weight: 700; line-height: 1.3; text-align: center; }
+.box p { font-size: 30px; line-height: 1.4; text-align: center; }
+.box-on { border-color: #B03FA8; background: #F3EAF2; }
+.arr { width: 60px; height: 32px; background: #24212A; }
+.step { font-size: 30px; line-height: 1.3; text-align: center; color: var(--muted); }
+
+/* 表 */
+.tbl { width: 100%; font-size: 38px; line-height: 1.4; color: #24212A; }
+.tbl-head { background: #F3EAF2; }
+
+/* 実物（画面・写真） */
+.split { flex: 1; display: flex; align-items: center; gap: 72px; min-height: 0; }
+.split .col { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.shot { object-fit: contain; border: 2px solid #D8D1DA; background: #FFFDFF; }
+.cap { font-size: 24px; color: var(--muted); line-height: 1.5; margin-top: 12px; }
+.quote { font-size: 42px; line-height: 1.6; padding-left: 36px; border-left: 8px solid #B03FA8; }
+
+/* 棒グラフ */
+.bars { display: flex; flex-direction: column; gap: 22px; }
+.bar-row { display: flex; align-items: center; gap: 24px; }
+.bar-name { font-size: 34px; line-height: 1.3; width: 420px; text-align: right; }
+.bar { height: 64px; background: #B9B1BC; }
+.bar-top { background: #B03FA8; }
+.bar-val { font-size: 34px; font-weight: 700; line-height: 1.3; }
+
+/* メモリの図 */
+.mem {
+  box-sizing: border-box; width: 420px; padding: 28px 20px;
+  border: 3px solid #24212A; border-radius: 12px; background: #FFFDFF;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.mem h3 { font-size: 42px; font-weight: 700; line-height: 1.3; text-align: center; }
+.mem p { font-size: 30px; line-height: 1.4; text-align: center; }
+.mem-on { border-color: #B03FA8; background: #F3EAF2; }
+.cells { display: grid; grid-template-columns: 68px 68px 68px 68px; gap: 10px; }
+.cell { box-sizing: border-box; width: 68px; height: 68px; border: 3px solid #24212A; border-radius: 8px; background: #FFFDFF; }
+.cell-on { background: #24212A; }
+
+/* 次の接点 */
+.cta { flex-direction: row; align-items: center; justify-content: space-between; padding: 128px; }
+.cta .txt { display: flex; flex-direction: column; width: 1160px; }
+.cta h1 { font-size: 88px; font-weight: 700; line-height: 1.45; }
+.cta .sub { font-size: 42px; line-height: 1.5; margin-top: 48px; }
+.cta .side { display: flex; flex-direction: column; align-items: center; width: 400px; }
+.cta .side img { width: 320px; height: 320px; object-fit: contain; background: #FFFFFF; border: 2px solid #D8D1DA; }
+.cta .side p { font-size: 30px; line-height: 1.5; text-align: center; margin-top: 20px; }
+
+/* 締めの一言 */
+.closing { background: #B03FA8; }
+.closing h1 { color: #FBF9FB; }
+.closing .sub { color: #FBF9FB; }

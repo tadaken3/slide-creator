@@ -1,0 +1,29 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-07T09:24:49Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "サウナ駆動開発 エンジニアのためのサウナ入門",
+  "cover": "cover",
+  "order": [
+    "cover", "me", "book", "agenda", "q-gaman", "aruaru", "isu",
+    "ch1", "fail", "set", "before-after", "dan", "mizu", "first3",
+    "ch2", "q-atama", "gc", "yokozuna-log", "kuuran",
+    "ch3", "laqua", "kashiba", "three-times", "home-chart", "home-pick",
+    "matome", "next", "closing"
+  ],
+  "sections": {
+    "s1": {"description": "サウナは暑さを我慢する部屋ではなく、出たあとの椅子が本番だと先に伝える。", "start": "cover"},
+    "s2": {"description": "入りすぎた失敗から、「ととのう2.0」の順番と体調優先の入り方に変えた話。", "start": "ch1"},
+    "s3": {"description": "スマホを置いて頭に空きを作ると、目の前の作業に戻れるという実感。", "start": "ch2"},
+    "s4": {"description": "休日に施設で開発する一日と、普段通うホームサウナの選び方。", "start": "ch3"},
+    "s5": {"description": "まとめと、聞き手が最初の一軒へ行くための次の一歩。", "start": "matome"}
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
