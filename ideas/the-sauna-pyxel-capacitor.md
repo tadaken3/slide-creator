@@ -3,6 +3,8 @@
 2026-12-07 時点の検討メモ。[ストーリー構成ガイド](../guidelines/story.md) の「個人開発のLT」の流れに当てはめた。
 「要確認」と書いた箇所は、実際の記録や数字で埋める必要がある。
 
+スライドの初版は [decks/the-sauna-pyxel-capacitor/index.html](../decks/the-sauna-pyxel-capacitor/index.html) にある（20枚）。
+
 ## 1. 聞き手と、発表後にしてほしいこと
 
 - 聞き手：AI エージェント（Claude Code、Codex など）で個人開発をしている人、これから始めたい人

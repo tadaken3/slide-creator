@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プッシュのたびに AI がテストプレイする　Pyxel + Capacitor で作る THE SAUNA</title>
+<style>
+  /* 色は役割で持つ（guidelines/design.md 2章）。 */
+  :root {
+    --base: #ffffff;        /* ベース：明るい地 */
+    --text: #1f2328;        /* 文字 */
+    --accent: #c2410c;      /* アクセント：サウナの熱の色 */
+    --muted: #8b949e;       /* 控えめ：注記、識別表記、今は話さない項目 */
+    --rule: #d0d7de;        /* 図の線、枠 */
+    --page: #eef0f3;        /* スライドの外の地 */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 64px;
+    background: var(--page); color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", "IPAPGothic", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 24px; }
+
+  .slide {
+    container-type: inline-size; aspect-ratio: 16 / 9; width: 100%;
+    background: var(--base); border: 1px solid var(--rule);
+    position: relative; overflow: hidden;
+  }
+  .inner { position: absolute; inset: 0; padding: 3.4cqw 4.4cqw 0; display: flex; flex-direction: column; }
+  .location { font-size: 1.25cqw; color: var(--muted); line-height: 1; margin-bottom: 1.1cqw; }
+  .heading {
+    font-size: 3.1cqw; font-weight: 700; line-height: 1.3; margin: 0;
+    padding-bottom: 1.1cqw; border-bottom: 0.16cqw solid var(--accent);
+  }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 4.4cqw; min-height: 0; }
+  .bullets { margin: 0; padding: 0; list-style: none; }
+  .bullets li { font-size: 2.2cqw; line-height: 1.5; padding-left: 2.4cqw; position: relative; }
+  .bullets li + li { margin-top: 2.2cqw; }
+  .bullets li::before {
+    content: ""; position: absolute; left: 0.3cqw; top: 1.25cqw;
+    width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: var(--text);
+  }
+  .bullets.numbered { counter-reset: n; }
+  .bullets.numbered li { counter-increment: n; padding-left: 3.4cqw; }
+  .bullets.numbered li::before {
+    content: counter(n); background: none; width: auto; height: auto; top: 0; left: 0;
+    font-weight: 700; color: var(--accent);
+  }
+  .key { color: var(--accent); font-weight: 700; }
+  .note { font-size: 1.25cqw; color: var(--muted); margin-top: 1.6cqw; }
+  .conclusion { font-size: 2.2cqw; font-weight: 700; text-align: center; line-height: 1.4; margin: 2.4cqw 0 0; }
+  .footer {
+    position: absolute; left: 4.4cqw; right: 4.4cqw; bottom: 1.6cqw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.1cqw; color: var(--muted); line-height: 1;
+  }
+
+  /* 一文・表紙・次の接点：中央に特大 */
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 6cqw; }
+  .big { font-size: 5cqw; font-weight: 700; line-height: 1.4; margin: 0; }
+  .sub { font-size: 2.2cqw; margin: 2.4cqw 0 0; }
+  .small { font-size: 1.6cqw; color: var(--muted); margin: 3cqw 0 0; }
+  .cover .big { font-size: 5.6cqw; }
+  .cover .particle { font-size: 0.55em; font-weight: 400; }
+
+  /* 図解：箱と矢印 */
+  .flow { display: flex; align-items: center; justify-content: center; gap: 0; }
+  .box {
+    border: 0.2cqw solid var(--text); border-radius: 0.7cqw; padding: 1.6cqw 1.4cqw;
+    text-align: center; font-size: 2cqw; font-weight: 700; line-height: 1.35; flex: 1 1 0; min-width: 0;
+  }
+  .box small { display: block; font-size: 1.45cqw; font-weight: 400; margin-top: 0.6cqw; }
+  .box.accent { border-color: var(--accent); color: var(--accent); }
+  .box.accent small { color: var(--text); }
+  .arrow { flex: 0 0 9cqw; text-align: center; font-size: 1.5cqw; line-height: 1.3; padding: 0 0.6cqw; position: relative; padding-bottom: 2.2cqw; margin-top: -2.2cqw; }
+  .arrow::after {
+    content: ""; position: absolute; left: 0.8cqw; right: 1.6cqw; bottom: 0.9cqw; height: 0.2cqw; background: var(--text);
+  }
+  .arrow::before {
+    content: ""; position: absolute; right: 0.6cqw; bottom: 0.4cqw;
+    border-left: 1.2cqw solid var(--text); border-top: 0.6cqw solid transparent; border-bottom: 0.6cqw solid transparent;
+  }
+  .loop { text-align: center; font-size: 1.7cqw; margin-top: 1.8cqw; }
+
+  /* 表 */
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 1.9cqw; line-height: 1.4; }
+  table.cmp th, table.cmp td { border-bottom: 0.12cqw solid var(--rule); padding: 1.3cqw 1.2cqw; text-align: left; vertical-align: middle; }
+  table.cmp thead th { font-size: 1.6cqw; border-bottom: 0.2cqw solid var(--text); }
+  table.cmp td.old { color: var(--muted); }
+  table.cmp th small { display: block; font-weight: 400; font-size: 1.35cqw; color: var(--muted); }
+
+  /* 仮置き：実画面や実測値が入る場所。差し替えるまで残す */
+  .placeholder {
+    border: 0.2cqw dashed var(--muted); color: var(--muted); border-radius: 0.7cqw;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 1.6cqw; line-height: 1.5; padding: 1.5cqw;
+  }
+  .tbd { color: var(--muted); font-weight: 400; }
+  .two { display: flex; gap: 3cqw; align-items: center; }
+  .two > * { flex: 1 1 0; min-width: 0; }
+
+  @media print {
+    body { padding: 0; background: none; }
+    .wrap { gap: 0; max-width: none; }
+    .slide { border: 0; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1 表紙 -->
+<section class="slide cover">
+  <div class="center">
+    <p class="big">プッシュ<span class="particle">のたびに</span><br><span class="key">AI がテストプレイ</span><span class="particle">する</span></p>
+    <p class="sub">Pyxel + Capacitor で作る THE SAUNA</p>
+    <p class="small">Ken.T ｜ 個人開発者　<span class="tbd">（仮：登壇日・イベント名）</span></p>
+  </div>
+</section>
+
+<!-- 2 自己紹介 -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">自己紹介</h1>
+    <div class="body">
+      <div class="two">
+        <div class="placeholder" style="flex:0 0 22cqw; aspect-ratio:1;">仮：アイコン</div>
+        <ul class="bullets">
+          <li><span class="key">Ken.T</span>（@kent_code3）</li>
+          <li>会社員をしながら、子育てと並行して個人開発</li>
+          <li>いま作っているのが <span class="key">THE SAUNA</span></li>
+          <li class="tbd">仮：好きなサウナ、家族や趣味の一言</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>2</span></div>
+</section>
+
+<!-- 3 前提 -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">THE SAUNA は、サウナ施設を経営するゲームです</h1>
+    <div class="body">
+      <div class="two">
+        <div class="placeholder" style="flex:0 0 40cqw; aspect-ratio:4/3;">仮：THE SAUNA の実画面<br>（端末の枠に入れる）</div>
+        <ul class="bullets">
+          <li>サウナ室や水風呂の温度などを<span class="key">自分で設定</span>する</li>
+          <li>年に1回の賞「<span class="key">ムシュラン</span>」がある</li>
+          <li>目的は <span class="key">5年以内</span>のムシュラン入り</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>3</span></div>
+</section>
+
+<!-- 4 今日話すこと -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">今日話すこと</h1>
+    <div class="body">
+      <ul class="bullets numbered">
+        <li>Pyxel + Capacitor で作って<span class="key">気づいたこと</span></li>
+        <li>AI にゲームを<span class="key">プレイさせて</span>、難易度を調整する方法</li>
+        <li>技術スタックを選ぶときの<span class="key">基準</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>4</span></div>
+</section>
+
+<!-- 5 問い -->
+<section class="slide">
+  <div class="center">
+    <p class="big">AI が書いたゲーム、<br><span class="key">誰が遊んで</span>確かめていますか？</p>
+  </div>
+</section>
+
+<!-- 6 あるある -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">書くのは AI、遊んで確かめるのは自分</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="box">AI<small>コードを書く</small></div>
+        <div class="arrow">渡す</div>
+        <div class="box accent">自分<small>ビルドする</small></div>
+        <div class="arrow">起動する</div>
+        <div class="box accent">自分<small>遊んで確かめる</small></div>
+        <div class="arrow">伝える</div>
+        <div class="box">AI<small>直す</small></div>
+      </div>
+      <p class="conclusion">確かめる作業が、<span class="key">自分に残っている</span></p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>6</span></div>
+</section>
+
+<!-- 7 以前の経験 -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">前のアプリは Swift で作った</h1>
+    <div class="body">
+      <ul class="bullets">
+        <li>ビルドには <span class="key">Mac</span> と Xcode（Apple の開発ツール）が要る</li>
+        <li>AI エージェントの作業環境では、アプリを<span class="key">起動できない</span></li>
+        <li>画面の確認は、毎回自分の手元でやっていた</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>7</span></div>
+</section>
+
+<!-- 8 つまずき（一文） -->
+<section class="slide">
+  <div class="center">
+    <p class="big">AI は、自分が書いたものを<br><span class="key">見られない</span></p>
+  </div>
+</section>
+
+<!-- 9 今回の選択と気づき -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">THE SAUNA は Pyxel + Capacitor で作った</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="box">Pyxel<small>Python の<br>レトロゲームエンジン</small></div>
+        <div class="arrow">書き出す</div>
+        <div class="box accent">Web 版<small>ブラウザで動く</small></div>
+        <div class="arrow">包む</div>
+        <div class="box">Capacitor<small>Web アプリを<br>スマホアプリにする</small></div>
+        <div class="arrow">ビルドする</div>
+        <div class="box">iOS アプリ</div>
+      </div>
+      <p class="conclusion">使ってみて気づいた。<span class="key">ブラウザで動く</span>なら、AI も動かせる</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>9</span></div>
+</section>
+
+<!-- 10 型 -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">AI との相性は「動かせる・見える・触れる」で決まる</h1>
+    <div class="body">
+      <div class="flow" style="gap:2.4cqw;">
+        <div class="box accent">① 動かせる<small>AI の作業環境で<br>ビルド・実行できる</small></div>
+        <div class="box accent">② 見える<small>AI が画面を<br>キャプチャできる</small></div>
+        <div class="box accent">③ 触れる<small>AI が入力を送って<br>操作できる</small></div>
+      </div>
+      <p class="conclusion">3つそろうと、AI が<span class="key">自分で確かめられる</span></p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>10</span></div>
+</section>
+
+<!-- 11 対比 -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">動かせる・見える・触れる</div>
+    <h1 class="heading">Pyxel + Capacitor は、3つともブラウザで満たせる</h1>
+    <div class="body">
+      <table class="cmp">
+        <thead><tr><th></th><th>Swift（前のアプリ）</th><th>Pyxel + Capacitor（THE SAUNA）</th></tr></thead>
+        <tbody>
+          <tr><th>① 動かせる</th><td class="old">Mac がないとビルドできない</td><td><span class="key">ブラウザ</span>で実行できる</td></tr>
+          <tr><th>② 見える</th><td class="old">シミュレータ（端末の再現環境）が要る</td><td>ブラウザの<span class="key">スクリーンショット</span>で済む</td></tr>
+          <tr><th>③ 触れる</th><td class="old">操作させるのが難しい</td><td><span class="key">Playwright</span>（ブラウザ自動操作ツール）で操作できる</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>11</span></div>
+</section>
+
+<!-- 12 実例：見える -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">② 見える</div>
+    <h1 class="heading">AI が画面をキャプチャして、表示を自分で確かめる</h1>
+    <div class="body">
+      <div class="two">
+        <div class="placeholder" style="aspect-ratio:4/3;">仮：AI が撮ったスクリーンショット</div>
+        <div class="placeholder" style="aspect-ratio:4/3;">仮：それを見た AI とのやり取り<br>（気づいた点と直した内容）</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>12</span></div>
+</section>
+
+<!-- 13 実例（山場）：触れる -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">③ 触れる</div>
+    <h1 class="heading">プッシュのたびに、AI が約10回テストプレイする</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="box">設定を<br>乱数で決める<small>サウナ室の温度<br>水風呂の温度 など</small></div>
+        <div class="arrow">① 始める</div>
+        <div class="box accent">Playwright で<br>プレイする<small>AI エージェントが<br>自分で動かす</small></div>
+        <div class="arrow">② 記録する</div>
+        <div class="box">結果<small>5年以内にムシュランに<br>入れたか</small></div>
+      </div>
+      <p class="loop">③ これを<span class="key">約10回</span>くり返す</p>
+      <p class="conclusion">うまい遊び方は探さない。<span class="key">ばらばらな遊び方</span>で難易度を測る</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>13</span></div>
+</section>
+
+<!-- 14 測るもの -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">③ 触れる</div>
+    <h1 class="heading">3つのステージごとに、ムシュランに届いた割合を測る</h1>
+    <div class="body">
+      <table class="cmp">
+        <thead><tr><th>ステージ</th><th>5年以内にムシュランに入れた割合<small>約10回のテストプレイのうち</small></th><th>狙い</th></tr></thead>
+        <tbody>
+          <tr><th>ステージ1</th><td class="tbd">仮：○回 / 10回</td><td class="tbd">仮：狙いの到達率</td></tr>
+          <tr><th>ステージ2</th><td class="tbd">仮：○回 / 10回</td><td class="tbd">仮：狙いの到達率</td></tr>
+          <tr><th>ステージ3</th><td class="tbd">仮：○回 / 10回</td><td class="tbd">仮：狙いの到達率</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 設定（サウナ室の温度、水風呂の温度など）を乱数で決めたテストプレイでの値</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>14</span></div>
+</section>
+
+<!-- 15 結果 -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">③ 触れる</div>
+    <h1 class="heading">到達率を見て、難易度設定を調整する</h1>
+    <div class="body">
+      <div class="placeholder" style="height:24cqw;">仮：調整前と調整後の到達率（ステージごと）<br>何を見て、どの値を、どう変えたかを1例</div>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>15</span></div>
+</section>
+
+<!-- 16 残る Mac の出番 -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">iOS のビルドは、GitHub Actions の Mac に任せる</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="box">プッシュ</div>
+        <div class="arrow">起動する</div>
+        <div class="box accent">GitHub Actions<small>Mac ランナー<br>（クラウド上の Mac）</small></div>
+        <div class="arrow">配信する</div>
+        <div class="box">TestFlight<small>Apple のテスト配信</small></div>
+      </div>
+      <p class="conclusion">約<span class="key">5分</span>で届く。手元に Mac は要らない</p>
+      <p class="note" style="text-align:center;">※ 所要時間は体感値。掲載前に実行履歴で確かめる</p>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>16</span></div>
+</section>
+
+<!-- 17 まとめ -->
+<section class="slide">
+  <div class="inner">
+    <h1 class="heading">まとめ</h1>
+    <div class="body">
+      <ul class="bullets numbered">
+        <li><span class="key">ブラウザで動く</span>技術スタックは、AI も動かせる</li>
+        <li>AI に<span class="key">プレイさせて測る</span>と、難易度を数字で調整できる</li>
+        <li>技術スタックは「<span class="key">動かせる・見える・触れる</span>」で選ぼう</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>17</span></div>
+</section>
+
+<!-- 18 次の接点 -->
+<section class="slide">
+  <div class="center">
+    <p class="big">自分の技術スタックを<br>「<span class="key">動かせる・見える・触れる</span>」<br>で点検しよう</p>
+    <p class="small">（仮：THE SAUNA の QR コード）</p>
+  </div>
+</section>
+
+<!-- 19 締めの一言 -->
+<section class="slide">
+  <div class="center">
+    <p class="big">あなたのプロダクト、<br>AI は<span class="key">触れますか？</span></p>
+  </div>
+</section>
+
+<!-- 20 Appendix -->
+<section class="slide">
+  <div class="inner">
+    <div class="location">Appendix</div>
+    <h1 class="heading">次に試すこと</h1>
+    <div class="body">
+      <ul class="bullets">
+        <li><span class="key">Phaser</span>（ブラウザ向けゲームエンジン）で同じ画面を作り、Pyxel と比べる</li>
+        <li><span class="key">Pyxel Cube</span>（Pyxel 3.0 の 3D 機能）で 3D ゲームを作る</li>
+        <li>どちらも「動かせる・見える・触れる」で評価する</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>20</span></div>
+</section>
+
+</div>
+</body>
+</html>
