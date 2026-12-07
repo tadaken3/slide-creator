@@ -3,7 +3,7 @@
 2026-12-07 時点の検討メモ。[ストーリー構成ガイド](../guidelines/story.md) の「個人開発のLT」の流れに当てはめた。
 「要確認」と書いた箇所は、実際の記録や数字で埋める必要がある。
 
-スライドの初版は [decks/the-sauna-pyxel-capacitor/index.html](../decks/the-sauna-pyxel-capacitor/index.html) にある（20枚）。
+スライドの初版は [decks/the-sauna-pyxel-capacitor/index.html](../decks/the-sauna-pyxel-capacitor/index.html) にある（20枚）。アーティファクト版の元ファイルは `decks/the-sauna-pyxel-capacitor/artifact/` にある。デザインは個人開発モード（黒地、角に青〜紫のぼかし、白文字）。
 
 ## 1. 聞き手と、発表後にしてほしいこと
 

@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プッシュのたびに AI がテストプレイする　Pyxel + Capacitor で作る THE SAUNA</title>
 <style>
-  /* 色は役割で持つ（guidelines/design.md 2章）。 */
+  /* 個人開発モード（Ken.T）：黒地、角に青〜紫のぼかし、白文字（sources/01-mode-betsu-guide.md 6章）。
+     色は役割で持つ（guidelines/design.md 2章）。 */
   :root {
-    --base: #ffffff;        /* ベース：明るい地 */
-    --text: #1f2328;        /* 文字 */
-    --accent: #c2410c;      /* アクセント：サウナの熱の色 */
-    --muted: #8b949e;       /* 控えめ：注記、識別表記、今は話さない項目 */
-    --rule: #d0d7de;        /* 図の線、枠 */
-    --page: #eef0f3;        /* スライドの外の地 */
+    --base: #0a0a12;        /* ベース：暗い地 */
+    --text: #f4f5fa;        /* 文字 */
+    --accent: #9db2ff;      /* アクセント：地のぼかしに合わせた青紫 */
+    --muted: #a3a8bd;       /* 控えめ：注記、識別表記、今は話さない項目 */
+    --rule: #3a3d52;        /* 図の線、枠 */
+    --page: #1b1c24;        /* スライドの外の地 */
   }
   * { box-sizing: border-box; }
   body {
@@ -25,17 +26,20 @@
 
   .slide {
     container-type: inline-size; aspect-ratio: 16 / 9; width: 100%;
-    background: var(--base); border: 1px solid var(--rule);
+    background-color: var(--base);
+    background-image: radial-gradient(circle at 0% 0%, rgba(64,96,255,.5), rgba(10,10,18,0) 42%), radial-gradient(circle at 100% 100%, rgba(150,70,255,.5), rgba(10,10,18,0) 42%);
+    color: var(--text); border: 1px solid var(--rule);
     position: relative; overflow: hidden;
   }
   .inner { position: absolute; inset: 0; padding: 3.4cqw 4.4cqw 0; display: flex; flex-direction: column; }
   .location { font-size: 1.25cqw; color: var(--muted); line-height: 1; margin-bottom: 1.1cqw; }
   .heading {
     font-size: 3.1cqw; font-weight: 700; line-height: 1.3; margin: 0;
-    padding-bottom: 1.1cqw; border-bottom: 0.16cqw solid var(--accent);
+    text-align: center;   /* 見出しは上部中央 */
   }
   .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 4.4cqw; min-height: 0; }
   .bullets { margin: 0; padding: 0; list-style: none; }
+  .body > .bullets { width: 76cqw; align-self: center; }
   .bullets li { font-size: 2.2cqw; line-height: 1.5; padding-left: 2.4cqw; position: relative; }
   .bullets li + li { margin-top: 2.2cqw; }
   .bullets li::before {
@@ -53,9 +57,12 @@
   .conclusion { font-size: 2.2cqw; font-weight: 700; text-align: center; line-height: 1.4; margin: 2.4cqw 0 0; }
   .footer {
     position: absolute; left: 4.4cqw; right: 4.4cqw; bottom: 1.6cqw;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; align-items: center; gap: 1.2cqw;
     font-size: 1.1cqw; color: var(--muted); line-height: 1;
   }
+
+  .footer::after { content: ""; order: 1; flex: 1; height: 0.1cqw; background: var(--rule); }  /* 名前の右に細い横線 */
+  .footer span:last-child { order: 2; }
 
   /* 一文・表紙・次の接点：中央に特大 */
   .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 6cqw; }
@@ -69,7 +76,7 @@
   .flow { display: flex; align-items: center; justify-content: center; gap: 0; }
   .box {
     border: 0.2cqw solid var(--text); border-radius: 0.7cqw; padding: 1.6cqw 1.4cqw;
-    text-align: center; font-size: 2cqw; font-weight: 700; line-height: 1.35; flex: 1 1 0; min-width: 0;
+    text-align: center; font-size: 2cqw; font-weight: 700; line-height: 1.35; flex: 1 1 0; min-width: 0; background: #14151f;
   }
   .box small { display: block; font-size: 1.45cqw; font-weight: 400; margin-top: 0.6cqw; }
   .box.accent { border-color: var(--accent); color: var(--accent); }
@@ -113,10 +120,13 @@
 
 <!-- 1 表紙 -->
 <section class="slide cover">
-  <div class="center">
-    <p class="big">プッシュ<span class="particle">のたびに</span><br><span class="key">AI がテストプレイ</span><span class="particle">する</span></p>
-    <p class="sub">Pyxel + Capacitor で作る THE SAUNA</p>
-    <p class="small">Ken.T ｜ 個人開発者　<span class="tbd">（仮：登壇日・イベント名）</span></p>
+  <div class="center" style="flex-direction:row; justify-content:space-between; text-align:left; padding:0 6.7cqw;">
+    <div>
+      <p class="big">プッシュ<span class="particle">のたびに</span><br><span class="key">AI がテストプレイ</span><span class="particle">する</span></p>
+      <p class="sub">Pyxel + Capacitor で作る THE SAUNA</p>
+      <p class="small">Ken.T ｜ 個人開発者　<span class="tbd">（仮：登壇日・イベント名）</span></p>
+    </div>
+    <div class="placeholder" style="width:17.7cqw; height:35.4cqw; border-radius:2.9cqw; flex:none;">仮：THE SAUNA の<br>実機画面</div>
   </div>
 </section>
 
@@ -136,7 +146,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>2</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>2</span></div>
 </section>
 
 <!-- 3 前提 -->
@@ -145,7 +155,7 @@
     <h1 class="heading">THE SAUNA は、サウナ施設を経営するゲームです</h1>
     <div class="body">
       <div class="two">
-        <div class="placeholder" style="flex:0 0 40cqw; aspect-ratio:4/3;">仮：THE SAUNA の実画面<br>（端末の枠に入れる）</div>
+        <div class="placeholder" style="flex:0 0 17.7cqw; height:35.4cqw; border-radius:2.9cqw;">仮：THE SAUNA の<br>実機画面</div>
         <ul class="bullets">
           <li>サウナ室や水風呂の温度などを<span class="key">自分で設定</span>する</li>
           <li>年に1回の賞「<span class="key">ムシュラン</span>」がある</li>
@@ -154,7 +164,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>3</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>3</span></div>
 </section>
 
 <!-- 4 今日話すこと -->
@@ -169,7 +179,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>4</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>4</span></div>
 </section>
 
 <!-- 5 問い -->
@@ -196,7 +206,7 @@
       <p class="conclusion">確かめる作業が、<span class="key">自分に残っている</span></p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>6</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>6</span></div>
 </section>
 
 <!-- 7 以前の経験 -->
@@ -211,7 +221,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>7</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>7</span></div>
 </section>
 
 <!-- 8 つまずき（一文） -->
@@ -238,7 +248,7 @@
       <p class="conclusion">使ってみて気づいた。<span class="key">ブラウザで動く</span>なら、AI も動かせる</p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>9</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>9</span></div>
 </section>
 
 <!-- 10 型 -->
@@ -254,7 +264,7 @@
       <p class="conclusion">3つそろうと、AI が<span class="key">自分で確かめられる</span></p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>10</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>10</span></div>
 </section>
 
 <!-- 11 対比 -->
@@ -273,7 +283,7 @@
       </table>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>11</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>11</span></div>
 </section>
 
 <!-- 12 実例：見える -->
@@ -288,7 +298,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>12</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>12</span></div>
 </section>
 
 <!-- 13 実例（山場）：触れる -->
@@ -308,7 +318,7 @@
       <p class="conclusion">うまい遊び方は探さない。<span class="key">ばらばらな遊び方</span>で難易度を測る</p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>13</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>13</span></div>
 </section>
 
 <!-- 14 測るもの -->
@@ -328,7 +338,7 @@
       <p class="note">※ 設定（サウナ室の温度、水風呂の温度など）を乱数で決めたテストプレイでの値</p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>14</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>14</span></div>
 </section>
 
 <!-- 15 結果 -->
@@ -340,7 +350,7 @@
       <div class="placeholder" style="height:24cqw;">仮：調整前と調整後の到達率（ステージごと）<br>何を見て、どの値を、どう変えたかを1例</div>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>15</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>15</span></div>
 </section>
 
 <!-- 16 残る Mac の出番 -->
@@ -359,7 +369,7 @@
       <p class="note" style="text-align:center;">※ 所要時間は体感値。掲載前に実行履歴で確かめる</p>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>16</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>16</span></div>
 </section>
 
 <!-- 17 まとめ -->
@@ -374,7 +384,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>17</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>17</span></div>
 </section>
 
 <!-- 18 次の接点 -->
@@ -405,7 +415,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>Ken.T ｜ THE SAUNA 開発者</span><span>20</span></div>
+  <div class="footer"><span>Ken.T | THE SAUNA開発者</span><span>20</span></div>
 </section>
 
 </div>
