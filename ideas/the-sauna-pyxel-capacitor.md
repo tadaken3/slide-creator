@@ -104,7 +104,7 @@ A を先に作り、B と C は A の「次に試すこと」に置いておく�
 - 第2弾「経営は、悩ましい」：1920×1080、約38秒。客ひとりひとりの「いやし」と「イライラ」、料金・温度、人件費、グッズ、限定品、熱波師、2階、ムシュランの発表、1年のまとめ
 - どちらも開発中のゲーム画面で作られている
 - 本人の言葉：「画面はClaudeがPlaywrightで撮った」
-- YouTube：https://youtu.be/Tyew4xkoWfE 、https://youtu.be/iKZfSkKVrjQ （どちらが第1弾かは未確認。送られた順に第1弾・第2弾とした）
+- YouTube：https://youtu.be/Tyew4xkoWfE 、https://youtu.be/iKZfSkKVrjQ （第1弾が Tyew4xkoWfE、第2弾が iKZfSkKVrjQ。2026年12月11日に本人が確認）
 
 ## 6-3. アプリのリポジトリとの照合（2026年12月11日）
 
