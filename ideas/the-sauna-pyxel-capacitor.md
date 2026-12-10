@@ -139,6 +139,8 @@ A を先に作り、B と C は A の「次に試すこと」に置いておく�
 
 9枚目の一文「クラウドセッションだけで、最後まで進められる」は、iOS のビルドが GitHub Actions の Mac ランナーで走ることと、面白さは人が確かめることに合わないので、「Claude Code のクラウドセッションから、TestFlight への配信まで進められる」に直した。まとめも同じ。アーティファクトの名前は表紙に合わせて「Pyxel + Capacitor で作るゲームを、AI がテストプレイする」にした
 
+ベータ版と Appendix（2026年12月11日）：ベータ版のページに、App Store 用のスクリーンショット 01.png（1434×660 に縮小）を「※ 開発中の画面です」と添えて置いた（profile の告知の決まり）。Appendix は「次に試すこと（Phaser、Pyxel Cube）」から、完成例 ken-t-slides.html の関連リンクの並び（Threads・note・プロフィールとアプリ一覧）に替えた。QR コードは profiles/ の画像で、読み取って行き先を確かめた。note は本人から https://note.com/ken_t_code を受け取り、QR の行き先と一致した。説明文は profile の完成例のまま
+
 ## 6-2. 残りの要確認
 
 - 改善提案書を書いた AI と、画面録画の撮り方（Playwright で AI が撮ったのか、本人が撮ったのか）
