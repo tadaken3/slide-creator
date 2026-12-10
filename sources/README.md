@@ -13,7 +13,7 @@
 | `04-kata-no-gengoka-report.md` | AIによるまとめ（型の言語化レポート） |
 | `06-reel-ban-no-kiroku.md` | スライドをリール用（縦 9:16）に作り替えたときの記録。`guidelines/reel.md` の決まりはすべてこれを根拠にしている |
 | `07-boutou-hook-12sen.md` | 受け取った「冒頭フック12選」（X の投稿）の控え。図の言葉を書き写したもの。`guidelines/reel.md` 3-4 の12の型の根拠 |
-| `08-the-sauna-shiteki-no-kiroku.md` | THE SAUNA の資料で受けた指摘（事実をリポジトリと照らす、表紙と一文ページの強弱、箱の大きさ、保存・シェアしたくなるタイトル）の記録 |
+| `08-the-sauna-shiteki-no-kiroku.md` | THE SAUNA の資料で受けた指摘（事実をリポジトリと照らす、表紙と一文ページの強弱、箱の大きさ、保存・シェアしたくなるタイトル、ページ番号）の記録 |
 
 いずれも原文のまま保存している。
 
