@@ -12,6 +12,8 @@
 | [profiles/](profiles/) | 名義ごとの自己紹介、アイコン、配色、語り口、リンクとQRコード。今あるのは [Ken.T](profiles/ken-t.md) だけ |
 | [examples/](examples/) | 完成例。[slides.html](examples/slides.html)（明るい地の標準・図解）、[ken-t-slides.html](examples/ken-t-slides.html)（Ken.T 名義の5枚）、[ken-t-reel.html](examples/ken-t-reel.html)（Ken.T 名義のリール用7枚）、[ken-t-reel-video.html](examples/ken-t-reel-video.html)（Ken.T 名義のリール動画、音なし） |
 | [tools/](tools/) | [reel-shots.js](tools/reel-shots.js)：リール用のカードを1枚ずつ画像に書き出す。[reel-video.js](tools/reel-video.js)：リール動画を MP4 に書き出す |
+| [ideas/](ideas/) | スライドのネタの検討メモ（聞き手、切り口、見出し案、本人に確認できた事実）。スライドそのものではない |
+| [neta/](neta/) | Threads 投稿用のネタ記録（下の「ネタ記録」を参照） |
 | [sources/](sources/) | ガイドラインの根拠にした資料と、作り替えの記録。原文のまま保存し、書き換えない |
 
 ## スライドを作る手順
@@ -39,6 +41,7 @@
 - 依頼者から受け取っていない数字・経歴・発言は作らない。不明な箇所は `[　]` の仮表記にする。
 - 本人の気持ちや動機（楽しい、好きなど）は、本人の言葉を受け取ってから書く。推測で言い回しを作らない。
 - 期限のある内容（告知、募集、リンク）は、資料を作る前にまだ有効かを依頼者に確認する。
+- ★ 自作のアプリや仕組みを紹介する資料は、そのリポジトリ（コード・手順書・設計書）を読んで事実を照らす。聞いた話と食い違えば、リポジトリの記述に合わせ、直した点を依頼者に伝える。
 
 ## 進め方
 
