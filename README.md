@@ -29,6 +29,8 @@
 - [sources/05-kojin-ban-henkan-no-kiroku.md](sources/05-kojin-ban-henkan-no-kiroku.md)：会社用の資料を個人用に作り替えたときの改善点の記録
 - [sources/06-reel-ban-no-kiroku.md](sources/06-reel-ban-no-kiroku.md)：スライドをリール用に作り替えたときの記録
 - [sources/07-boutou-hook-12sen.md](sources/07-boutou-hook-12sen.md)：受け取った「冒頭フック12選」の控え（reel.md 3-4 の根拠）
+- [sources/08-play-guide-no-shiteki.md](sources/08-play-guide-no-shiteki.md)：プレイガイドを作ったときに受けた指摘（story.md 3-3 の根拠）
+- [sources/09-note-no-mae-ni-slide-no-shiteki.md](sources/09-note-no-mae-ni-slide-no-shiteki.md)：「noteを書く前に、スライドを作る」の資料で受けた指摘（design.md 5、profiles/ken-t.md の根拠）
 - [sources/README.md](sources/README.md)：各決まりがどの資料で確認できたかの一覧
 - 過去の登壇資料：[speakerdeck.com/tadaken3](https://speakerdeck.com/tadaken3)（12本）、[speakerdeck.com/kent_code3](https://speakerdeck.com/kent_code3)（3本）
 
