@@ -148,3 +148,4 @@ Speaker Deck の公開資料15本。以下の表ではこの呼び名を使う�
 | 1つから複数に分かれる図は、元の箱から線を出す | design.md 5 |
 | Appendix に X のリンクを足す | profiles/ken-t.md リンク、使い方 |
 | 箇条書きが2行しかないページは、文字をさらに大きくする | design.md 3 |
+| 呼びかけのページと Appendix にも Ken.T のアイコンを置く | profiles/ken-t.md アイコン |
