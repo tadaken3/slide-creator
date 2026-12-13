@@ -72,6 +72,7 @@
 | 行き先 | URL | QRコード |
 | --- | --- | --- |
 | Threads（@ken.t.code） | https://www.threads.com/@ken.t.code | [ken-t-qr-threads.png](ken-t-qr-threads.png) |
+| X（@KenT_code3） | https://x.com/KenT_code3 | [ken-t-qr-x.png](ken-t-qr-x.png) |
 | プロフィールとアプリ一覧 | https://tadaken3.github.io/apps/ | [ken-t-qr-profile.png](ken-t-qr-profile.png) |
 | note（Ken.T） | https://note.com/ken_t_code | [ken-t-qr-note.png](ken-t-qr-note.png) |
 | THE SAUNA のベータ版（TestFlight） | https://testflight.apple.com/join/FZSTb8nq | [ken-t-qr-testflight-the-sauna.png](ken-t-qr-testflight-the-sauna.png) |
@@ -97,5 +98,6 @@
 - 本業の会社の事例や社内の人の発言は、公開済みのものでも載せない。会社への強い言い回しも避ける。
 - リンクを画面に出すときは QRコードを使い、読み取ると何が得られるかを添える（例：「売上と購入後アンケートの実データを公開中」）。
 - 呼びかけのページに置く QRコードは1つにする。残りは Appendix にまとめる。
+- Appendix には Threads・X・note・プロフィールの4つを載せる。X の説明文（読み取ると何が得られるか）は未定で、決まるまで `[　]` にする。★
 - 発表の主題に関わる制約（例：Macを使っていない）は、自己紹介ではなく本論の問いや結論で見せる。
 - 載せるアプリは「運営しているiOSアプリ」の3本と、告知の THE SAUNA だけにする。
