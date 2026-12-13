@@ -85,13 +85,13 @@
 | ページ | 画像 | 差し替えるもの |
 | --- | --- | --- |
 | 表紙 | [ken-t-cover.png](../examples/ken-t-cover.png) | 上の一文とタイトル。署名はそのまま |
-| 自己紹介 | [ken-t-profile.png](../examples/ken-t-profile.png) | なし（アプリ3本と THE SAUNA の4箱） |
+| 自己紹介 | [ken-t-profile.png](../examples/ken-t-profile.png) | なし（THE SAUNA を上に大きく、アプリ3本を下に） |
 | 循環の図 | [ken-t-loop.png](../examples/ken-t-loop.png) | 箱と矢印の言葉 |
 | 呼びかけ | [ken-t-next.png](../examples/ken-t-next.png) | 呼びかけの一文、QRコード、得られるものの説明 |
 | Appendix | [ken-t-appendix.png](../examples/ken-t-appendix.png) | 説明文を資料の主題に合わせる |
 
-- 自己紹介ページは、左にアイコン・名義・ひとこと・紹介文・フォローの案内、右にアプリ3本を箱で並べる。
-- アプリ3本の下に「開発中のゲーム」として THE SAUNA の箱を足す。アイコン、名前、「サウナ経営シミュレーション」の一言だけを載せ、リリース時期は書かない。紹介文と識別表記の「iOSアプリ3本」は変えない。★
+- 自己紹介ページは、左にアイコン・名義・ひとこと・紹介文・フォローの案内、右に THE SAUNA とアプリ3本を箱で並べる。
+- 右側は THE SAUNA をいちばん推す。いちばん上に「開発中のゲーム」として、アクセント色の枠で大きく置く（アイコン、名前、「サウナ経営シミュレーション」の一言）。アプリ3本はその下に小さく並べる。リリース時期は書かない。紹介文と識別表記の「iOSアプリ3本」は変えない。★
 - アプリの箱には、名前の左にアプリのアイコンを置く：[Your Time](ken-t-app-your-time.png)、[旬で選ぶ買い物メモ](ken-t-app-shun-memo.png)、[Zen Timer](ken-t-app-zen-timer.png)。アプリ一覧ページの画像から切り出した256pxのもの（元は約150px）なので、100px程度までの大きさで使う。
 - フォローの案内の左に、Threads の QRコードを小さく置き、下に「Threads @ken.t.code」と添える。呼びかけた場所でフォローできるようにする。
 - 表紙の署名と、各ページ下端の識別表記は「Ken.T」にする。表紙と識別表記の立場は「個人開発でiOSアプリ3本を運営」。資料の主題が個人開発でないときも、この表記を使う。

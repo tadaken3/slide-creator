@@ -143,7 +143,7 @@ Speaker Deck の公開資料15本。以下の表ではこの呼び名を使う�
 
 | 決まり | 置き場所 |
 | --- | --- |
-| 自己紹介ページに、開発中のゲームとして THE SAUNA の箱を足す | profiles/ken-t.md 使い方 |
+| 自己紹介ページでは THE SAUNA をいちばん推す（上に大きく置く） | profiles/ken-t.md 使い方 |
 | 横に並べる箱は同じ大きさに揃える | design.md 5 |
 | 1つから複数に分かれる図は、元の箱から線を出す | design.md 5 |
 | Appendix に X のリンクを足す | profiles/ken-t.md リンク、使い方 |
