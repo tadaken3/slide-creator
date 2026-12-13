@@ -136,3 +136,16 @@ Speaker Deck の公開資料15本。以下の表ではこの呼び名を使う�
 | 作品のガイドは、作品のタイトル画面から色と書体を取った版を作ってよい | design.md 2-2 |
 | 遊び方ガイドでは自己紹介を巻末に置く、下端の表記は資料名と章名にする | story.md 3-3 |
 | THE SAUNA が主題の資料は、表紙にアプリのアイコンを置き、署名を「Ken.T ｜ THE SAUNA 開発者」にする | profiles/ken-t.md 告知 |
+
+## 「noteを書く前に、スライドを作る」の指摘から足した決まり
+
+[09-note-no-mae-ni-slide-no-shiteki.md](09-note-no-mae-ni-slide-no-shiteki.md) は、2026年12月に「noteを書く前に、スライドを作る」の資料を作ったときに受けた指摘である。次の ★ の決まりはこれを根拠にしている。
+
+| 決まり | 置き場所 |
+| --- | --- |
+| 自己紹介ページでは THE SAUNA をいちばん推す（上に大きく置く） | profiles/ken-t.md 使い方 |
+| 横に並べる箱は同じ大きさに揃える | design.md 5 |
+| 1つから複数に分かれる図は、元の箱から線を出す | design.md 5 |
+| Appendix に X のリンクを足す | profiles/ken-t.md リンク、使い方 |
+| 箇条書きが2行しかないページは、文字をさらに大きくする | design.md 3 |
+| 呼びかけのページと Appendix にも Ken.T のアイコンを置く | profiles/ken-t.md アイコン |
