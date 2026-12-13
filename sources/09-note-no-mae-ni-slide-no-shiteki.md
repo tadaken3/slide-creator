@@ -18,3 +18,7 @@ Appendix について。profiles/ken-t.md「リンク」「使い方」の ★ �
 
 > https://x.com/KenT_code3　Xのリンクも入れてほしいです
 > Appendixに
+
+箇条書き2行だけのページ（Speaker Deck の説明）について。本文は通常の1.4倍（56px）だった。design.md 3 の ★ の根拠。
+
+> P13 はもうちょっと文字が大きくてもいいかも
