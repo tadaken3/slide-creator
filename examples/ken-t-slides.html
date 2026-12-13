@@ -131,6 +131,13 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 .app-row { display: flex; flex-direction: row; align-items: center; gap: 28px; padding: 20px 28px; border: 3px solid #F2F5F3; border-radius: 12px; background: #151B2E; }
 .app-icon { width: 96px; height: 96px; object-fit: contain; }
 .app-name { font-size: 40px; font-weight: 700; line-height: 1.4; }
+/* 自己紹介：アプリ3本＋開発中のゲームの4箱を収める */
+.col-side-4 { gap: 16px; }
+.col-side-4 .app-row { padding: 14px 24px; }
+.col-side-4 .app-icon { width: 80px; height: 80px; }
+.app-text { display: flex; flex-direction: column; }
+.app-sub { font-size: 24px; line-height: 1.4; color: #C3CAD3; }
+.app-icon-r { border-radius: 18px; }
 
 </style>
 </head>
@@ -152,11 +159,13 @@ section::after { content: counter(page); position: absolute; right: 128px; botto
 <p class="text">個人開発でiOSアプリ3本を運営し、売上や購入後アンケートの実データを公開しています。</p>
 <div class="follow-row"><img class="qr-s" src="../profiles/ken-t-qr-threads.png" alt="ThreadsのKen.TのアカウントへのQRコード"><div class="follow-text"><p class="text">フォローすると、個人開発の「うまくいったこと・いかなかったこと」が両方届きます。</p><p class="note">Threads @ken.t.code</p></div></div>
 </div>
-<div class="col-side">
+<div class="col-side col-side-4">
 <p class="note">運営しているiOSアプリ</p>
 <div class="app-row"><img class="app-icon" src="../profiles/ken-t-app-your-time.png" alt="Your Timeのアイコン"><p class="app-name">Your Time</p></div>
 <div class="app-row"><img class="app-icon" src="../profiles/ken-t-app-shun-memo.png" alt="旬で選ぶ買い物メモのアイコン"><p class="app-name">旬で選ぶ買い物メモ</p></div>
 <div class="app-row"><img class="app-icon" src="../profiles/ken-t-app-zen-timer.png" alt="Zen Timerのアイコン"><p class="app-name">Zen Timer</p></div>
+<p class="note" style="margin-top:12px">開発中のゲーム</p>
+<div class="app-row"><img class="app-icon app-icon-r" src="../profiles/ken-t-app-the-sauna.png" alt="THE SAUNAのアプリアイコン"><div class="app-text"><p class="app-name">THE SAUNA</p><p class="app-sub">サウナ経営シミュレーション</p></div></div>
 </div>
 </div></div>
 <p class="foot">Ken.T ｜ 個人開発でiOSアプリ3本を運営</p>
